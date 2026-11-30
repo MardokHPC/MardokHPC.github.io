@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MardokHPC — performance engineering</title>
 <meta name="description" content="Tools for GPU and CPU performance: timing, memory, numerics, graph analysis. Every number comes with the artifact that produced it.">
+<meta name="google-site-verification" content="rfLQ8c-PX7QS-N8P0sr1NzSTOE3oAU126c5wvXQEr5k" />
 <link rel="canonical" href="https://mardokhpc.github.io/">
 <style>
   :root { color-scheme: dark; }
@@ -19,8 +20,10 @@
   h1 {
     font: 600 2rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     letter-spacing: -0.02em;
-    margin: 0 0 0.5rem;
+    margin: 0;
   }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0 0 0.5rem; }
+  .gh { font: 500 0.85rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #7d8b9c; white-space: nowrap; }
   .lede { color: #9aa7b8; margin: 0 0 3rem; }
   h2 {
     font: 600 0.8rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -41,7 +44,10 @@
 </head>
 <body>
 <main>
-  <h1>MardokHPC</h1>
+  <header class="top">
+    <h1>MardokHPC</h1>
+    <a class="gh" href="https://github.com/MardokHPC">GitHub &#8599;</a>
+  </header>
   <p class="lede">Performance engineering. Tools that measure, and say when the measurement cannot be trusted.</p>
 
   <h2>Repositories</h2>
@@ -50,6 +56,7 @@
     <li><a href="https://github.com/MardokHPC/poolkit"><code>poolkit</code></a> <span class="what">GPU memory pooling, with the measured numbers compared against what the planner advised.</span></li>
     <li><a href="https://github.com/MardokHPC/ulpgrad"><code>ulpgrad</code></a> <span class="what">ULP-bounded math functions for CUDA, with the bounds stated and tested.</span></li>
     <li><a href="https://github.com/MardokHPC/graph-lint"><code>graph-lint</code></a> <span class="what">Structural analysis of CUDA graphs: depth, redundancy, fingerprints.</span></li>
+    <li><a href="https://github.com/MardokHPC/patick"><code>patick</code></a> <span class="what">CPU timing for C++20 that returns a verdict, or refuses when the machine cannot produce a credible number.</span></li>
   </ul>
 
   <footer>Source and issues on <a href="https://github.com/MardokHPC">GitHub</a>.</footer>
