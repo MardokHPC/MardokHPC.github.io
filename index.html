@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MardokHPC — performance engineering</title>
+<meta name="description" content="Tools for GPU and CPU performance: timing, memory, numerics, graph analysis. Every number comes with the artifact that produced it.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0e1116;
+    color: #d7dde5;
+    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 5rem 1.5rem; }
+  h1 {
+    font: 600 2rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.5rem;
+  }
+  .lede { color: #9aa7b8; margin: 0 0 3rem; }
+  h2 {
+    font: 600 0.8rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #7d8b9c;
+    margin: 0 0 1rem;
+  }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #1e2530; }
+  li { border-bottom: 1px solid #1e2530; padding: 1rem 0; display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; }
+  a { color: #8fb8ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95em; }
+  .what { color: #9aa7b8; }
+  footer { margin-top: 3rem; color: #6b7887; font-size: 0.9rem; }
+  @media (max-width: 34rem) { li { grid-template-columns: 1fr; gap: 0.25rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>MardokHPC</h1>
+  <p class="lede">Performance engineering. Tools that measure, and say when the measurement cannot be trusted.</p>
+
+  <h2>Repositories</h2>
+  <ul>
+    <li><a href="https://github.com/MardokHPC/cuda-timer"><code>cuda-timer</code></a> <span class="what">Timing for CUDA kernels: warmup, medians, and the overhead of the timer itself.</span></li>
+    <li><a href="https://github.com/MardokHPC/poolkit"><code>poolkit</code></a> <span class="what">GPU memory pooling, with the measured numbers compared against what the planner advised.</span></li>
+    <li><a href="https://github.com/MardokHPC/ulpgrad"><code>ulpgrad</code></a> <span class="what">ULP-bounded math functions for CUDA, with the bounds stated and tested.</span></li>
+    <li><a href="https://github.com/MardokHPC/graph-lint"><code>graph-lint</code></a> <span class="what">Structural analysis of CUDA graphs: depth, redundancy, fingerprints.</span></li>
+  </ul>
+
+  <footer>Source and issues on <a href="https://github.com/MardokHPC">GitHub</a>.</footer>
+</main>
+</body>
+</html>
