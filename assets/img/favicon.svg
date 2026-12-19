@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Q-PROTOKOL">
+  <rect width="64" height="64" rx="12" fill="#0B0F14"/>
+  <rect x="3" y="3" width="58" height="58" rx="10" fill="none" stroke="#1E252E" stroke-width="2"/>
+  <circle cx="30" cy="30" r="17" fill="none" stroke="#C8923A" stroke-width="7"/>
+  <circle cx="30" cy="30" r="17" fill="none" stroke="#E8B25A" stroke-width="2" stroke-dasharray="4 6" opacity="0.7"/>
+  <line x1="41" y1="41" x2="53" y2="53" stroke="#C8923A" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="30" cy="30" r="4" fill="#F5A524"/>
+</svg>
