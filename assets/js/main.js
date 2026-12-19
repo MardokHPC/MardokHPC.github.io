@@ -80,55 +80,89 @@
     });
   });
 
-  /* Proof gauge: rises with scroll, latches at the commit gate, then stops listening. */
+  /* Gate gauge: follows the gate demo video timeline instead of page scroll. */
   var gauge = document.getElementById("proofGauge");
   var needle = document.getElementById("proofNeedle");
   var note = document.getElementById("gaugeNote");
-  var gate = document.getElementById("commit-gate");
+  var gateVideo = document.getElementById("gateVideo");
 
   if (gauge && needle) {
-    var GATE = 104;
-    var LOW = -112;
-    var SWING = 160;
-    var locked = false;
-    var raf = 0;
+    var GATE_ANGLE = 104;
+    var LOW_ANGLE = -112;
+    // Measured from gate.webm: the FAIL line appears at 3.3s and the commit passes at 9.5s.
+    var GAUGE_FAIL_AT = 3.3;
+    var GAUGE_PASS_AT = 9.5;
+    var gaugeState = "locked";
+    var gaugeInteracted = false;
+    var gaugeRaf = 0;
 
-    var show = function (angle, on) {
-      needle.style.transform = "rotate(" + angle.toFixed(1) + "deg)";
-      gauge.classList.toggle("is-gate", on);
+    var applyGauge = function (state) {
+      if (state === gaugeState) return;
+      gaugeState = state;
+      var passed = state === "passed";
+      var failed = state === "violation";
+      var staged = state === "staged";
+      needle.style.transform = "rotate(" + (passed ? GATE_ANGLE : LOW_ANGLE).toFixed(1) + "deg)";
+      gauge.classList.toggle("is-gate", passed);
+      gauge.classList.toggle("is-fail", failed);
+      if (note) note.textContent = passed ? "gate passed" : failed ? "violation" : staged ? "staged" : "gate locked";
+      gauge.setAttribute("aria-label", passed
+        ? "Gate proof gauge: gate passed, commit allowed"
+        : failed
+          ? "Gate proof gauge: violation, commit blocked"
+          : staged
+            ? "Gate proof gauge: staged, checks not run yet"
+            : "Gate proof gauge: gate locked");
     };
 
-    var request = function () {
-      if (!locked && !raf) raf = window.requestAnimationFrame(update);
+    var gaugeStateFor = function (t) {
+      if (t >= GAUGE_PASS_AT) return "passed";
+      if (t >= GAUGE_FAIL_AT) return "violation";
+      return "staged";
     };
 
-    var update = function () {
-      raf = 0;
-      if (locked) return;
-      if (still() || (gate && gate.getBoundingClientRect().top <= window.innerHeight * 0.62)) {
-        locked = true;
-        show(GATE, true);
-        if (note) note.textContent = "gate locked";
-        window.removeEventListener("scroll", request);
-        window.removeEventListener("resize", request);
-        if (reduce && reduce.removeEventListener) reduce.removeEventListener("change", request);
+    var syncGauge = function () {
+      if (!gateVideo) {
+        applyGauge(still() && !gaugeInteracted ? "locked" : gaugeStateFor(0));
         return;
       }
-      var doc = document.documentElement;
-      var max = Math.max(1, doc.scrollHeight - window.innerHeight);
-      var p = Math.min(1, Math.max(0, (window.scrollY || doc.scrollTop || 0) / max));
-      show(LOW + p * SWING, false);
+      if (still() && !gaugeInteracted) {
+        applyGauge("locked");
+        return;
+      }
+      applyGauge(gaugeStateFor(gateVideo.currentTime || 0));
     };
 
+    var gaugeTick = function () {
+      gaugeRaf = 0;
+      if (!gateVideo) return;
+      syncGauge();
+      if (!gateVideo.paused && !gateVideo.ended) gaugeRaf = window.requestAnimationFrame(gaugeTick);
+    };
+
+    if (gateVideo) {
+      gateVideo.addEventListener("play", function () {
+        gaugeInteracted = true;
+        if (!gaugeRaf) gaugeRaf = window.requestAnimationFrame(gaugeTick);
+      });
+      gateVideo.addEventListener("timeupdate", syncGauge);
+      gateVideo.addEventListener("seeked", syncGauge);
+      gateVideo.addEventListener("seeking", syncGauge);
+      gateVideo.addEventListener("pause", syncGauge);
+      gateVideo.addEventListener("ended", syncGauge);
+      gateVideo.addEventListener("loadedmetadata", syncGauge);
+    }
     if (still()) {
-      locked = true;
-      show(GATE, true);
-      if (note) note.textContent = "gate locked";
+      // Static default from markup: GATE, gate locked.
+      applyGauge("locked");
     } else {
-      window.addEventListener("scroll", request, { passive: true });
-      window.addEventListener("resize", request);
-      if (reduce && reduce.addEventListener) reduce.addEventListener("change", request);
-      update();
+      syncGauge();
+    }
+    if (reduce && reduce.addEventListener) {
+      reduce.addEventListener("change", function () {
+        if (still() && !gaugeInteracted) applyGauge("locked");
+        else syncGauge();
+      });
     }
   }
 
@@ -202,6 +236,164 @@
         });
       }
     });
+    initLifecycleFlow();
+  }
+
+  /* Lifecycle flow: steps along the commit lifecycle once the gate opens; pauses off-screen or on hidden tabs. */
+  var flowStarted = false;
+  function initLifecycleFlow() {
+    if (flowStarted) return;
+    flowStarted = true;
+    var flow = document.getElementById("lifecycleFlow");
+    var toggle = document.getElementById("flowToggle");
+    if (!flow) return;
+    var label = toggle ? toggle.querySelector(".viz-text") : null;
+    var nodes = flow.querySelectorAll("[data-node]");
+    var edges = flow.querySelectorAll("[data-edge]");
+    var steps = [
+      { node: "init", edge: "e-init-verify", ms: 750 },
+      { node: "verify", edge: "e-verify-check", ms: 750 },
+      { node: "check", edge: "", ms: 800 },
+      { node: "violation", edge: "e-check-violation", ms: 1000 },
+      { node: "blocked", edge: "e-violation-blocked", ms: 1100 },
+      { node: "check", edge: "e-blocked-check", ms: 1050 },
+      { node: "commit", edge: "e-check-ok", ms: 1050 },
+      { node: "handoff", edge: "e-commit-handoff", ms: 1000 },
+      { node: "handoff", edge: "e-loop", ms: 1300 }
+    ];
+    var step = 0;
+    var timer = 0;
+    var running = false;
+    var started = false;
+    var manual = false;
+    var userPaused = false;
+    var inView = false;
+
+    function applyStep(index) {
+      var doneNodes = {};
+      var doneEdges = {};
+      for (var i = 0; i < index; i++) {
+        if (steps[i].node) doneNodes[steps[i].node] = true;
+        if (steps[i].edge) doneEdges[steps[i].edge] = true;
+      }
+      var current = steps[index];
+      each(nodes, function (n) {
+        var id = n.getAttribute("data-node");
+        n.classList.toggle("is-active", id === current.node);
+        n.classList.toggle("is-done", !!doneNodes[id] && id !== current.node);
+      });
+      each(edges, function (e) {
+        var id = e.getAttribute("data-edge");
+        var active = id === current.edge;
+        e.classList.toggle("is-active", active);
+        e.classList.toggle("is-done", !active && !!doneEdges[id]);
+      });
+    }
+
+    function clearSteps() {
+      each(nodes, function (n) { n.classList.remove("is-active", "is-done"); });
+      each(edges, function (e) { e.classList.remove("is-active", "is-done"); });
+    }
+
+    function syncToggle() {
+      if (!toggle) return;
+      toggle.classList.toggle("is-playing", running);
+      toggle.setAttribute("aria-label", running ? "Pause lifecycle flow" : "Play lifecycle flow");
+      if (label) label.textContent = running ? "Pause" : "Play";
+    }
+
+    function stopFlow() {
+      running = false;
+      window.clearTimeout(timer);
+      timer = 0;
+    }
+
+    function advance() {
+      timer = 0;
+      if (!running) return;
+      step = (step + 1) % steps.length;
+      applyStep(step);
+      timer = window.setTimeout(advance, steps[step].ms);
+    }
+
+    function playFlow() {
+      if (running) return;
+      running = true;
+      flow.classList.add("is-running");
+      applyStep(step);
+      timer = window.setTimeout(advance, steps[step].ms);
+    }
+
+    function viewportVisible() {
+      var rect = flow.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      return rect.bottom > 0 && rect.top < vh;
+    }
+
+    function maybeRun() {
+      var allowed = started && inView && !document.hidden && !userPaused;
+      if (allowed && !running) playFlow();
+      else if (!allowed && running) stopFlow();
+      syncToggle();
+    }
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        if (running) {
+          userPaused = true;
+          stopFlow();
+          syncToggle();
+        } else {
+          userPaused = false;
+          started = true;
+          manual = true;
+          inView = inView || viewportVisible();
+          maybeRun();
+        }
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        each(entries, function (entry) {
+          if (entry.target !== flow) return;
+          inView = entry.isIntersecting;
+          maybeRun();
+        });
+      }, { threshold: 0.15 });
+      io.observe(flow);
+    } else {
+      inView = viewportVisible();
+    }
+
+    document.addEventListener("visibilitychange", maybeRun);
+
+    if (reduce && reduce.addEventListener) {
+      reduce.addEventListener("change", function () {
+        if (still() && !manual) {
+          // Back to the static success state when motion is reduced before any manual Play.
+          started = false;
+          userPaused = false;
+          stopFlow();
+          clearSteps();
+          flow.classList.remove("is-running");
+          syncToggle();
+        } else {
+          maybeRun();
+        }
+      });
+    }
+
+    // Static success state first; auto play only after the gate opens and the hero is in view.
+    clearSteps();
+    flow.classList.remove("is-running");
+    inView = viewportVisible();
+    if (!still()) {
+      started = true;
+      maybeRun();
+    } else {
+      syncToggle();
+    }
   }
 
   /* Brass gate: entry overlay, scroll lock, YouTube stage and audio dock. */

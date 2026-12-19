@@ -466,7 +466,7 @@ h3 {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(2.25rem, 5vw, 4rem);
+  padding-block: clamp(1.65rem, 2.8vw, 2.1rem) clamp(1.5rem, 3vw, 2.25rem);
   /* In-flow scrim under the hero copy; the right side stays light so the ad shows through. */
   background: linear-gradient(90deg, rgba(11, 15, 20, .82) 0%, rgba(11, 15, 20, .80) 50%, rgba(11, 15, 20, .20) 70%, rgba(11, 15, 20, .03) 100%);
 }
@@ -479,6 +479,92 @@ h3 {
   gap: clamp(1.75rem, 3.4vw, 3rem);
   align-items: start;
 }
+
+/* Lifecycle flow --------------------------------------------------------- */
+
+.lifecycle {
+  position: relative;
+  z-index: 1;
+  margin: .65rem 0 0;
+  padding: .7rem .95rem .55rem;
+  border: 1px solid rgba(200, 146, 58, .28);
+  border-radius: 12px;
+  background: rgba(11, 15, 20, .9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+.lifecycle-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .3rem;
+}
+.lifecycle-label {
+  color: var(--brass-hi);
+  font: 700 .7rem/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.flow-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.flow-svg { display: block; width: 100%; height: auto; }
+.flow-svg--compact { display: none; }
+.flow-node rect, .flow-node .flow-node-main, .flow-node .flow-node-sub,
+.flow-line, .flow-edge-label {
+  transition: stroke .25s ease, fill .25s ease;
+}
+.flow-node rect { fill: rgba(12, 17, 23, .94); stroke: #3A4756; stroke-width: 1.4; }
+.flow-node .flow-node-main {
+  fill: var(--text-soft);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 12px;
+}
+.flow-node .flow-node-sub {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 11.5px;
+}
+.flow-node.is-done rect { stroke: rgba(200, 146, 58, .6); }
+.flow-node.is-done .flow-node-main { fill: var(--bone); }
+.flow-node.is-active rect { stroke: var(--amber); stroke-width: 2.2; fill: rgba(200, 146, 58, .2); }
+.flow-node.is-active .flow-node-main { fill: var(--bone); }
+.flow-node--fail.is-active rect { stroke: var(--red); fill: rgba(255, 90, 78, .18); }
+.flow-node--fail.is-active .flow-node-main { fill: #FFD1CC; }
+.flow-node--fail.is-done rect { stroke: rgba(255, 90, 78, .6); fill: rgba(255, 90, 78, .09); }
+.flow-node--fail.is-done .flow-node-main { fill: #FF9A92; }
+.flow-line {
+  fill: none;
+  stroke: #3A4756;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  marker-end: url(#flow-arrow-base);
+}
+.flow-edge.is-done .flow-line { stroke: #C8923A; marker-end: url(#flow-arrow-done); }
+.flow-edge.is-active .flow-line { stroke: var(--amber); stroke-width: 2; marker-end: url(#flow-arrow-active); }
+.flow-edge--fail.is-done .flow-line { stroke: rgba(255, 90, 78, .7); marker-end: url(#flow-arrow-fail); }
+.flow-edge--fail.is-active .flow-line { stroke: var(--red); marker-end: url(#flow-arrow-fail); }
+.flow-edge-label {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 11.5px;
+}
+.flow-edge.is-done .flow-edge-label { fill: var(--brass-hi); }
+.flow-edge.is-active .flow-edge-label { fill: var(--amber); }
+.flow-edge--fail.is-done .flow-edge-label { fill: #FF9A92; }
+.flow-edge--fail.is-active .flow-edge-label { fill: var(--red); }
+/* Static state (no JS, reduced motion or paused before start): success path highlighted, violation branch dim red. */
+.lifecycle:not(.is-running) .flow-node--ok rect { stroke: var(--brass-hi); fill: rgba(200, 146, 58, .16); }
+.lifecycle:not(.is-running) .flow-node--ok .flow-node-main { fill: var(--bone); }
+.lifecycle:not(.is-running) .flow-node--ok .flow-node-sub { fill: var(--text-soft); }
+.lifecycle:not(.is-running) .flow-node--fail rect { stroke: rgba(255, 90, 78, .55); fill: rgba(255, 90, 78, .06); }
+.lifecycle:not(.is-running) .flow-node--fail .flow-node-main { fill: #FF9A92; }
+.lifecycle:not(.is-running) .flow-edge--ok .flow-line { stroke: var(--amber); marker-end: url(#flow-arrow-active); }
+.lifecycle:not(.is-running) .flow-edge--ok .flow-edge-label { fill: var(--amber); }
+.lifecycle:not(.is-running) .flow-edge--fail .flow-line { stroke: rgba(255, 90, 78, .55); marker-end: url(#flow-arrow-fail); }
+.lifecycle:not(.is-running) .flow-edge--fail .flow-edge-label { fill: #FF9A92; }
 
 .hero-copy { min-width: 0; }
 .hero-copy h1 { margin-bottom: 1rem; }
@@ -638,8 +724,8 @@ h3 {
 .port-foot {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: .75rem 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
   align-items: start;
   margin-top: .85rem;
   padding: .9rem 1rem 1rem;
@@ -648,18 +734,15 @@ h3 {
   /* Dark plate under the readout text so it stays AA over bright ad frames. */
   background: rgba(11, 15, 20, .8);
 }
-.port-text { order: 1; min-width: 0; }
+.port-text { min-width: 0; }
 .manometer {
   position: relative;
   z-index: 3;
-  order: 2;
-  justify-self: end;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: .3rem;
-  width: clamp(172px, 15.5vw, 188px);
-  margin-top: -26px;
+  width: 164px;
   flex: none;
 }
 .port figcaption {
@@ -700,6 +783,22 @@ h3 {
   background: var(--amber);
   border-color: var(--amber);
   color: #0B0F14;
+}
+.manometer.is-fail .manometer-plate {
+  background: rgba(255, 90, 78, .16);
+  border-color: var(--red);
+  color: var(--red);
+}
+.manometer.is-fail .manometer-note { color: var(--red); }
+.manometer.is-fail .gauge-arc { stroke: var(--red); }
+.manometer.is-fail .gauge-needle line { stroke: var(--red); }
+.manometer.is-fail svg { animation: gauge-shake .36s linear; }
+@keyframes gauge-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
 }
 .manometer-note {
   color: var(--muted);
@@ -951,6 +1050,23 @@ main:focus { outline: none; }
   color: var(--text-bright);
   font-size: .94rem;
   line-height: 1.62;
+}
+
+.gate-gauge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .85rem 1rem;
+  border: 1px solid rgba(200, 146, 58, .28);
+  border-radius: 10px;
+  background: rgba(11, 15, 20, .9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+.gate-gauge .manometer { width: 164px; }
+.gate-gauge-caption {
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.55;
 }
 
 /* Doors ------------------------------------------------------------------ */
@@ -1806,6 +1922,14 @@ main:focus { outline: none; }
 
 /* Responsive ------------------------------------------------------------- */
 
+@media (max-width: 1279px) {
+  .flow-svg--desktop { display: none; }
+  .flow-svg--compact { display: block; max-width: 400px; margin-inline: auto; }
+  .flow-svg--compact .flow-node .flow-node-main { font-size: 13.5px; }
+  .flow-svg--compact .flow-node .flow-node-sub,
+  .flow-svg--compact .flow-edge-label { font-size: 13px; }
+}
+
 @media (max-width: 1099px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
   .hero-instrument { max-width: 760px; }
@@ -1849,13 +1973,14 @@ main:focus { outline: none; }
     gap: .7rem;
     padding-top: .75rem;
   }
-  .manometer {
-    order: 1;
-    width: 160px;
-    margin-top: -19px;
-  }
-  .port-text { order: 2; }
   .cmd pre { padding: .9rem .95rem 1rem; font-size: .8125rem; }
+}
+
+@media (max-width: 560px) {
+  .lifecycle { padding: .6rem .4rem .7rem; }
+  .lifecycle-head { padding-inline: .55rem; }
+  .gate-gauge { flex-direction: column; gap: .55rem; text-align: center; }
+  .gate-gauge .manometer { width: 156px; }
 }
 
 @media (max-width: 560px) {
@@ -1880,6 +2005,9 @@ main:focus { outline: none; }
   .port-frame::after { animation: none !important; opacity: 0; }
   .gate-readout.is-live .gear { animation: none !important; }
   .gauge-needle { transition: none !important; }
+  .manometer.is-fail svg { animation: none !important; }
+  .flow-node rect, .flow-node .flow-node-main, .flow-node .flow-node-sub,
+  .flow-line, .flow-edge-label { transition: none !important; }
   .btn--brass:hover, .btn--ghost:hover { transform: none; }
   .section-link:hover::after { transform: none; }
   .gate-enter:hover, .brass-gate.is-rattled .gate-enter { transform: none; }

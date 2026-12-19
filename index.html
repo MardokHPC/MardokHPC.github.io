@@ -165,42 +165,6 @@
             <span class="port-tag">Observation port 01</span>
           </div>
           <figcaption class="port-foot">
-            <div class="manometer" id="proofGauge" role="img" aria-label="Proof gauge">
-              <svg viewBox="0 0 210 152" width="210" height="152" aria-hidden="true" focusable="false">
-                <defs>
-                  <radialGradient id="gaugeFace" cx="50%" cy="42%" r="68%">
-                    <stop offset="0%" stop-color="#1B2632"/>
-                    <stop offset="100%" stop-color="#0A0F15"/>
-                  </radialGradient>
-                </defs>
-                <circle cx="100" cy="82" r="62" fill="#1E252E" stroke="#C8923A" stroke-width="2"/>
-                <circle cx="100" cy="82" r="55" fill="url(#gaugeFace)" stroke="#33414F" stroke-width="1"/>
-                <path d="M56.7 107.0 A50 50 0 1 1 143.3 107.0" fill="none" stroke="#4A5A6B" stroke-width="2"/>
-                <path d="M148.1 68.2 A50 50 0 0 1 143.3 107.0" fill="none" stroke="#F5A524" stroke-width="5" stroke-linecap="round"/>
-                <g stroke="#9BA8B5" stroke-width="2" stroke-linecap="round">
-                  <line x1="56.7" y1="107.0" x2="51.5" y2="110.0"/>
-                  <line x1="50.0" y1="82.0" x2="44.0" y2="82.0"/>
-                  <line x1="56.7" y1="57.0" x2="51.5" y2="54.0"/>
-                  <line x1="75.0" y1="38.7" x2="72.0" y2="33.5"/>
-                  <line x1="100.0" y1="32.0" x2="100.0" y2="26.0"/>
-                  <line x1="125.0" y1="38.7" x2="128.0" y2="33.5"/>
-                  <line x1="143.3" y1="57.0" x2="148.5" y2="54.0"/>
-                  <line x1="150.0" y1="82.0" x2="156.0" y2="82.0"/>
-                  <line x1="143.3" y1="107.0" x2="148.5" y2="110.0"/>
-                </g>
-                <text class="gauge-label" x="38" y="122" text-anchor="end">0</text>
-                <text class="gauge-label gauge-label--gate" x="160" y="120" text-anchor="start">GATE</text>
-                <g transform="translate(100 82)">
-                  <g class="gauge-needle" id="proofNeedle" style="transform: rotate(104deg)">
-                    <line x1="0" y1="10" x2="0" y2="-42" stroke="#F5A524" stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="0" cy="0" r="7" fill="#C8923A" stroke="#0B0F14" stroke-width="2"/>
-                    <circle cx="0" cy="0" r="2.4" fill="#0B0F14"/>
-                  </g>
-                </g>
-              </svg>
-              <span class="manometer-plate">Proof</span>
-              <span class="manometer-note" id="gaugeNote">scroll → gate</span>
-            </div>
             <div class="port-text">
               <p class="port-caption">Recorded in a temporary repository: <code>qp init qdev</code> creates the ignored local layer, <code>qp verify</code> passes every check, and <code>git status --short</code> stays empty. Clean: no <code>Q*</code> files tracked.</p>
               <ul class="transcript" role="list">
@@ -219,6 +183,118 @@
           </figcaption>
         </figure>
       </div>
+    </div>
+    <div class="wrap">
+      <figure class="lifecycle" id="lifecycleFlow">
+        <figcaption class="sr-only">Lifecycle flow: qp init (qdev, qhpc or qmath), then qp verify, then qp check --staged. A failed check is a violation that leads to commit blocked; fixing the staged state returns to qp check --staged. When the check passes (ok), the pre-commit hook runs git commit, then the flow moves to next change or handoff and loops to the next check.</figcaption>
+        <div class="lifecycle-head">
+          <span class="lifecycle-label" aria-hidden="true">Lifecycle flow</span>
+          <button class="viz-toggle flow-toggle" id="flowToggle" type="button" data-flow-toggle aria-label="Play lifecycle flow">
+            <svg class="viz-icon viz-icon--play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.4 10.2 6 3 10.6Z"/></svg>
+            <svg class="viz-icon viz-icon--pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 1.8h2.4v8.4H2.6zM7 1.8h2.4v8.4H7z"/></svg>
+            <span class="viz-text">Play</span>
+          </button>
+        </div>
+        <div class="lifecycle-stage" aria-hidden="true">
+          <svg class="flow-defs" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="flow-arrow-base" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .8 7.5 4 0 7.2Z" fill="#3A4756"/></marker>
+              <marker id="flow-arrow-done" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .8 7.5 4 0 7.2Z" fill="#C8923A"/></marker>
+              <marker id="flow-arrow-active" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .8 7.5 4 0 7.2Z" fill="#F5A524"/></marker>
+              <marker id="flow-arrow-fail" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .8 7.5 4 0 7.2Z" fill="#FF5A4E"/></marker>
+            </defs>
+          </svg>
+          <svg class="flow-svg flow-svg--desktop" viewBox="0 0 1160 134" aria-hidden="true" focusable="false">
+            <g class="flow-edges">
+              <g class="flow-edge flow-edge--ok" data-edge="e-init-verify"><path class="flow-line" d="M192 41H230"/></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-verify-check"><path class="flow-line" d="M358 41H402"/></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-check-ok"><path class="flow-line" d="M570 36H642"/><text class="flow-edge-label" x="606" y="30" text-anchor="middle">ok</text></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-commit-handoff"><path class="flow-line" d="M840 41H886"/></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-loop"><path class="flow-line" d="M1011 22V12Q1011 6 1005 6H492Q486 6 486 12V22"/><text class="flow-edge-label" x="760" y="18" text-anchor="middle">loop to next change</text></g>
+              <g class="flow-edge flow-edge--fail" data-edge="e-check-violation"><path class="flow-line" d="M486 60V90"/><text class="flow-edge-label" x="494" y="82">violation</text></g>
+              <g class="flow-edge flow-edge--fail" data-edge="e-violation-blocked"><path class="flow-line" d="M566 109H622"/></g>
+              <g class="flow-edge flow-edge--retry" data-edge="e-blocked-check"><path class="flow-line" d="M710 90V74Q710 68 704 68H590Q584 68 584 62V58Q584 52 578 52H570"/><text class="flow-edge-label" x="628" y="84">fix / retry</text></g>
+            </g>
+            <g class="flow-nodes">
+              <g class="flow-node flow-node--ok" data-node="init">
+                <rect x="6" y="22" width="186" height="38" rx="6"/>
+                <text class="flow-node-main" x="99" y="37" text-anchor="middle">qp init</text>
+                <text class="flow-node-sub" x="99" y="53" text-anchor="middle">(qdev | qhpc | qmath)</text>
+              </g>
+              <g class="flow-node flow-node--ok" data-node="verify">
+                <rect x="230" y="22" width="128" height="38" rx="6"/>
+                <text class="flow-node-main" x="294" y="45" text-anchor="middle">qp verify</text>
+              </g>
+              <g class="flow-node flow-node--ok" data-node="check">
+                <rect x="402" y="22" width="168" height="38" rx="6"/>
+                <text class="flow-node-main" x="486" y="45" text-anchor="middle">qp check --staged</text>
+              </g>
+              <g class="flow-node flow-node--ok" data-node="commit">
+                <rect x="642" y="22" width="198" height="38" rx="6"/>
+                <text class="flow-node-main" x="741" y="37" text-anchor="middle">git commit</text>
+                <text class="flow-node-sub" x="741" y="53" text-anchor="middle">(pre-commit hook)</text>
+              </g>
+              <g class="flow-node flow-node--ok" data-node="handoff">
+                <rect x="886" y="22" width="250" height="38" rx="6"/>
+                <text class="flow-node-main" x="1011" y="45" text-anchor="middle">next change / handoff</text>
+              </g>
+              <g class="flow-node flow-node--fail" data-node="violation">
+                <rect x="406" y="90" width="160" height="38" rx="6"/>
+                <text class="flow-node-main" x="486" y="113" text-anchor="middle">violation</text>
+              </g>
+              <g class="flow-node flow-node--fail" data-node="blocked">
+                <rect x="622" y="90" width="176" height="38" rx="6"/>
+                <text class="flow-node-main" x="710" y="113" text-anchor="middle">commit blocked</text>
+              </g>
+            </g>
+          </svg>
+          <svg class="flow-svg flow-svg--compact" viewBox="0 0 340 332" aria-hidden="true" focusable="false">
+            <g class="flow-edges">
+              <g class="flow-edge flow-edge--ok" data-edge="e-init-verify"><path class="flow-line" d="M170 52V66"/></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-verify-check"><path class="flow-line" d="M170 100V116"/></g>
+              <g class="flow-edge flow-edge--fail" data-edge="e-check-violation"><path class="flow-line" d="M120 152V166Q120 172 114 172H94Q88 172 88 178V186"/><text class="flow-edge-label" x="128" y="170">violation</text></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-check-ok"><path class="flow-line" d="M220 152V166Q220 172 226 172H246Q252 172 252 178V182"/><text class="flow-edge-label" x="258" y="170">ok</text></g>
+              <g class="flow-edge flow-edge--fail" data-edge="e-violation-blocked"><path class="flow-line" d="M88 224V246"/></g>
+              <g class="flow-edge flow-edge--retry" data-edge="e-blocked-check"><path class="flow-line" d="M88 286V316Q88 322 82 322H12Q6 322 6 316V141Q6 134 12 134H24"/><text class="flow-edge-label" x="100" y="315">fix / retry</text></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-commit-handoff"><path class="flow-line" d="M252 230V250"/></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-loop"><path class="flow-line" d="M328 274H331Q334 274 334 271V141Q334 134 328 134H316"/><text class="flow-edge-label" x="322" y="177" text-anchor="end">loop</text></g>
+            </g>
+            <g class="flow-nodes">
+              <g class="flow-node flow-node--ok" data-node="init">
+                <rect x="24" y="4" width="292" height="48" rx="6"/>
+                <text class="flow-node-main" x="170" y="23" text-anchor="middle">qp init</text>
+                <text class="flow-node-sub" x="170" y="40" text-anchor="middle">(qdev | qhpc | qmath)</text>
+              </g>
+              <g class="flow-node flow-node--ok" data-node="verify">
+                <rect x="24" y="66" width="292" height="34" rx="6"/>
+                <text class="flow-node-main" x="170" y="87" text-anchor="middle">qp verify</text>
+              </g>
+              <g class="flow-node flow-node--ok" data-node="check">
+                <rect x="24" y="116" width="292" height="36" rx="6"/>
+                <text class="flow-node-main" x="170" y="138" text-anchor="middle">qp check --staged</text>
+              </g>
+              <g class="flow-node flow-node--fail" data-node="violation">
+                <rect x="12" y="186" width="152" height="38" rx="6"/>
+                <text class="flow-node-main" x="88" y="209" text-anchor="middle">violation</text>
+              </g>
+              <g class="flow-node flow-node--fail" data-node="blocked">
+                <rect x="12" y="246" width="152" height="40" rx="6"/>
+                <text class="flow-node-main" x="88" y="270" text-anchor="middle">commit blocked</text>
+              </g>
+              <g class="flow-node flow-node--ok" data-node="commit">
+                <rect x="176" y="182" width="152" height="48" rx="6"/>
+                <text class="flow-node-main" x="252" y="203" text-anchor="middle">git commit</text>
+                <text class="flow-node-sub" x="252" y="220" text-anchor="middle">(pre-commit hook)</text>
+              </g>
+              <g class="flow-node flow-node--ok" data-node="handoff">
+                <rect x="176" y="250" width="152" height="48" rx="6"/>
+                <text class="flow-node-main" x="252" y="270" text-anchor="middle">next change /</text>
+                <text class="flow-node-sub" x="252" y="287" text-anchor="middle">handoff</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </figure>
     </div>
   </section>
 
@@ -351,6 +427,45 @@
             <p class="callout-label">The escape hatch</p>
             <p><code>git commit --no-verify</code> is always on the table. It is a local choice: I put a gun in your hand, you pull the trigger. If you bypass the hook, it's your mess and nobody logs it.</p>
           </aside>
+          <div class="gate-gauge">
+            <div class="manometer is-gate" id="proofGauge" role="img" aria-label="Gate proof gauge: gate locked">
+              <svg viewBox="0 0 210 152" width="210" height="152" aria-hidden="true" focusable="false">
+                <defs>
+                  <radialGradient id="gaugeFace" cx="50%" cy="42%" r="68%">
+                    <stop offset="0%" stop-color="#1B2632"/>
+                    <stop offset="100%" stop-color="#0A0F15"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="100" cy="82" r="62" fill="#1E252E" stroke="#C8923A" stroke-width="2"/>
+                <circle cx="100" cy="82" r="55" fill="url(#gaugeFace)" stroke="#33414F" stroke-width="1"/>
+                <path d="M56.7 107.0 A50 50 0 1 1 143.3 107.0" fill="none" stroke="#4A5A6B" stroke-width="2"/>
+                <path class="gauge-arc" d="M148.1 68.2 A50 50 0 0 1 143.3 107.0" fill="none" stroke="#F5A524" stroke-width="5" stroke-linecap="round"/>
+                <g stroke="#9BA8B5" stroke-width="2" stroke-linecap="round">
+                  <line x1="56.7" y1="107.0" x2="51.5" y2="110.0"/>
+                  <line x1="50.0" y1="82.0" x2="44.0" y2="82.0"/>
+                  <line x1="56.7" y1="57.0" x2="51.5" y2="54.0"/>
+                  <line x1="75.0" y1="38.7" x2="72.0" y2="33.5"/>
+                  <line x1="100.0" y1="32.0" x2="100.0" y2="26.0"/>
+                  <line x1="125.0" y1="38.7" x2="128.0" y2="33.5"/>
+                  <line x1="143.3" y1="57.0" x2="148.5" y2="54.0"/>
+                  <line x1="150.0" y1="82.0" x2="156.0" y2="82.0"/>
+                  <line x1="143.3" y1="107.0" x2="148.5" y2="110.0"/>
+                </g>
+                <text class="gauge-label" x="38" y="122" text-anchor="end">0</text>
+                <text class="gauge-label gauge-label--gate" x="160" y="120" text-anchor="start">GATE</text>
+                <g transform="translate(100 82)">
+                  <g class="gauge-needle" id="proofNeedle" style="transform: rotate(104deg)">
+                    <line x1="0" y1="10" x2="0" y2="-42" stroke="#F5A524" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="0" cy="0" r="7" fill="#C8923A" stroke="#0B0F14" stroke-width="2"/>
+                    <circle cx="0" cy="0" r="2.4" fill="#0B0F14"/>
+                  </g>
+                </g>
+              </svg>
+              <span class="manometer-plate">Proof</span>
+              <span class="manometer-note" id="gaugeNote">gate locked</span>
+            </div>
+            <p class="gate-gauge-caption">Synced to the gate recording: staged before the check, violation while the commit is blocked, gate passed once the commit clears.</p>
+          </div>
           <p><a class="section-link" href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/docs/commands.md">Read the commands reference</a></p>
         </div>
       </div>
