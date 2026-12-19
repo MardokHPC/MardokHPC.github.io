@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,19 +14,19 @@
 <meta property="og:title" content="Q-PROTOKOL | Your agent is a smooth-talking corpo liar.">
 <meta property="og:description" content="Your agent is a smooth-talking corpo liar. Arm your Git to shoot down the BS. No proof, no commit.">
 <meta property="og:url" content="https://mardokhpc.github.io/">
-<meta property="og:image" content="https://mardokhpc.github.io/assets/img/social-preview.png">
+<meta property="og:image" content="https://mardokhpc.github.io/assets/img/social-preview.png?v=0.1.0">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Q-PROTOKOL title card: Your agent is a smooth-talking corpo liar. Arm your Git to shoot down the BS. No proof, no commit. Family cards for QDev, QHPC and QMath.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Q-PROTOKOL | Your agent is a smooth-talking corpo liar.">
 <meta name="twitter:description" content="Your agent is a smooth-talking corpo liar. Arm your Git to shoot down the BS. No proof, no commit.">
-<meta name="twitter:image" content="https://mardokhpc.github.io/assets/img/social-preview.png">
+<meta name="twitter:image" content="https://mardokhpc.github.io/assets/img/social-preview.png?v=0.1.0">
 <meta name="twitter:image:alt" content="Q-PROTOKOL title card: Your agent is a smooth-talking corpo liar. Arm your Git to shoot down the BS. No proof, no commit. Family cards for QDev, QHPC and QMath.">
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-<link rel="preload" href="assets/fonts/bodoni-moda-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css">
-<script src="assets/js/main.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=0.1.0">
+<link rel="preload" href="assets/fonts/bodoni-moda-700-latin.woff2?v=0.1.0" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css?v=0.1.0">
+<script src="assets/js/main.js?v=0.1.0" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,7 +41,7 @@
   "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "author": {
-    "@type": "Organization",
+    "@type": "Person",
     "name": "MardokHPC",
     "url": "https://github.com/MardokHPC"
   }
@@ -57,8 +57,9 @@
       <span class="brand-name">Q-PROTOKOL</span>
       <span class="brand-sub">THE BRASS GATE</span>
     </a>
+    <a class="btn btn--ghost btn--sm nav-gh" href="https://github.com/MardokHPC/Q-PROTOKOL" aria-label="Open Q-PROTOKOL on GitHub">GitHub <span aria-hidden="true">↗</span></a>
     <nav class="nav-nav" aria-label="Primary">
-      <ul class="nav-links">
+      <ul class="nav-links" role="list">
         <li><a href="#why">Why</a></li>
         <li><a href="#boundaries">Protocol</a></li>
         <li><a href="#doors">Doors</a></li>
@@ -66,7 +67,6 @@
         <li><a href="#quickstart">Quickstart</a></li>
       </ul>
     </nav>
-    <a class="btn btn--ghost btn--sm nav-gh" href="https://github.com/MardokHPC/Q-PROTOKOL" aria-label="Open Q-PROTOKOL on GitHub">GitHub <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 
@@ -76,8 +76,8 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Q-PROTOKOL / THE BRASS GATE</p>
-        <h1 id="hero-title">Arm your Git. No proof, no commit.</h1>
-        <p class="hero-tagline">Your agent is a smooth-talking corpo liar. Arm your Git to shoot down the BS. No proof, no commit.</p>
+        <h1 id="hero-title">Your agent is a smooth-talking corpo liar.</h1>
+        <p class="hero-tagline">Arm your Git to shoot down the BS. No proof, no commit.</p>
         <p class="hero-lede">Q-PROTOKOL is a local work protocol for repositories maintained with coding agents. It puts a written contract before code, a commit gate at commit time, and a private layer in ignored Q-prefixed files that never enters Git.</p>
         <div class="hero-actions">
           <a class="btn btn--brass" href="#quickstart">Run the Quickstart</a>
@@ -90,13 +90,16 @@
         <figure class="port">
           <div class="port-frame">
             <div class="port-plate">
-              <img src="assets/img/hero.gif" width="960" height="480" fetchpriority="high" decoding="async" alt="Terminal recording of qp init, qp verify and git status in a temporary repository, showing the Q-prefixed protocol files staying out of Git.">
+              <video id="heroVideo" data-viz muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg?v=0.1.0" width="960" height="480" aria-label="Terminal recording of qp init, qp verify and git status in a temporary repository, showing the Q-prefixed protocol files staying out of Git.">
+                <source src="assets/img/hero.webm?v=0.1.0" type="video/webm">
+                <source src="assets/img/hero.mp4?v=0.1.0" type="video/mp4">
+              </video>
               <span class="port-glare" aria-hidden="true"></span>
             </div>
             <span class="port-tag">Observation port 01</span>
           </div>
           <figcaption class="port-foot">
-            <div class="manometer" id="proofGauge" role="img" aria-label="Proof gauge: the needle rises as you scroll and locks in the GATE zone at the commit gate;">
+            <div class="manometer" id="proofGauge" role="img" aria-label="Proof gauge">
               <svg viewBox="0 0 210 152" width="210" height="152" aria-hidden="true" focusable="false">
                 <defs>
                   <radialGradient id="gaugeFace" cx="50%" cy="42%" r="68%">
@@ -120,7 +123,7 @@
                   <line x1="143.3" y1="107.0" x2="148.5" y2="110.0"/>
                 </g>
                 <text class="gauge-label" x="38" y="122" text-anchor="end">0</text>
-                <text class="gauge-label gauge-label--gate" x="161" y="120" text-anchor="start">GATE</text>
+                <text class="gauge-label gauge-label--gate" x="160" y="120" text-anchor="start">GATE</text>
                 <g transform="translate(100 82)">
                   <g class="gauge-needle" id="proofNeedle" style="transform: rotate(104deg)">
                     <line x1="0" y1="10" x2="0" y2="-42" stroke="#F5A524" stroke-width="3" stroke-linecap="round"/>
@@ -130,8 +133,23 @@
                 </g>
               </svg>
               <span class="manometer-plate">Proof</span>
+              <span class="manometer-note" id="gaugeNote">scroll → gate</span>
             </div>
-            <p class="port-caption">Recorded in a temporary repository: <code>qp init qdev</code> creates the ignored local layer, <code>qp verify</code> passes every check, and <code>git status --short</code> stays empty. Clean: no <code>Q*</code> files tracked.</p>
+            <div class="port-text">
+              <p class="port-caption">Recorded in a temporary repository: <code>qp init qdev</code> creates the ignored local layer, <code>qp verify</code> passes every check, and <code>git status --short</code> stays empty. Clean: no <code>Q*</code> files tracked.</p>
+              <ul class="transcript" role="list">
+                <li><code>$ qp init qdev</code> <span class="t-arrow" aria-hidden="true">→</span> creates the ignored local layer</li>
+                <li><code>$ qp verify</code> <span class="t-arrow" aria-hidden="true">→</span> passes every check</li>
+                <li><code>$ git status --short</code> <span class="t-arrow" aria-hidden="true">→</span> stays empty</li>
+              </ul>
+              <div class="port-controls">
+                <button class="viz-toggle" type="button" data-viz-toggle="heroVideo" aria-label="Play animation">
+                  <svg class="viz-icon viz-icon--play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.4 10.2 6 3 10.6Z"/></svg>
+                  <svg class="viz-icon viz-icon--pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 1.8h2.4v8.4H2.6zM7 1.8h2.4v8.4H7z"/></svg>
+                  <span class="viz-text">Play</span>
+                </button>
+              </div>
+            </div>
           </figcaption>
         </figure>
       </div>
@@ -145,7 +163,7 @@
         <h2 id="why-title">Why it exists</h2>
         <p class="section-lead">Coding agents fail in predictable ways: they skip verification, start coding with no contract, and let protocol files into a commit.</p>
       </header>
-      <ul class="failure-list">
+      <ul class="failure-list" role="list">
         <li><strong>Skips verification and reports success.</strong> <code>qp verify</code> and <code>qp check</code> validate the installation and the declared state; failures return a non-zero exit code.</li>
         <li><strong>Starts coding with no contract.</strong> <code>qp prompt &lt;family&gt;</code> gives you the contract author prompt; the contract is written before code and checked after your go.</li>
         <li><strong>No local gate at commit time.</strong> A chained pre-commit hook runs <code>qp check --staged</code> and blocks a violating commit.</li>
@@ -162,7 +180,7 @@
         <h2 id="boundaries-title">What it is. What it is not.</h2>
         <p class="section-lead">Here is the short version: what Q-PROTOKOL does, and what it refuses to be.</p>
       </header>
-      <div class="table-scroll">
+      <div class="table-scroll" role="region" aria-label="What it is and what it is not" tabindex="0">
         <table class="boundaries-table reg">
           <caption class="sr-only">What Q-PROTOKOL is and what it is not</caption>
           <thead>
@@ -173,28 +191,28 @@
           </thead>
           <tbody>
             <tr>
-              <td data-label="What it is">A local work protocol for repositories maintained with coding agents</td>
-              <td data-label="What it is not">Not a memory layer for your repository</td>
+              <td>A local work protocol for repositories maintained with coding agents</td>
+              <td>Not a memory layer for your repository</td>
             </tr>
             <tr>
-              <td data-label="What it is">A written contract before code, authored by the family's contract author</td>
-              <td data-label="What it is not">Not an organization-wide rulebook</td>
+              <td>A written contract before code, authored by the family's contract author</td>
+              <td>Not an organization-wide rulebook</td>
             </tr>
             <tr>
-              <td data-label="What it is">A local layer in ignored Q-prefixed files, private to one clone or linked worktree</td>
-              <td data-label="What it is not">Not a remote pipeline check</td>
+              <td>A local layer in ignored Q-prefixed files, private to one clone or linked worktree</td>
+              <td>Not a remote pipeline check</td>
             </tr>
             <tr>
-              <td data-label="What it is">A chained pre-commit hook running <code>qp check --staged</code></td>
-              <td data-label="What it is not">Not an audit trail of commits and decisions</td>
+              <td>A chained pre-commit hook running <code>qp check --staged</code></td>
+              <td>Not an audit trail of commits and decisions</td>
             </tr>
             <tr>
-              <td data-label="What it is">Verification commands for the declared state</td>
-              <td data-label="What it is not">Not multi-user enforcement</td>
+              <td>Verification commands for the declared state</td>
+              <td>Not multi-user enforcement</td>
             </tr>
             <tr>
-              <td data-label="What it is">A tool that reports honest failures instead of narrating success</td>
-              <td data-label="What it is not">Not a cage: <code>git commit --no-verify</code> is a local choice</td>
+              <td>A tool that reports honest failures instead of narrating success</td>
+              <td>Not a cage: <code>git commit --no-verify</code> is a local choice</td>
             </tr>
           </tbody>
         </table>
@@ -210,7 +228,7 @@
         <p class="section-lead">Tracked project files live in the repository; the protocol lives beside it in a private local layer.</p>
       </header>
       <figure class="diagram">
-        <img src="assets/img/local-layer-dark.svg" width="960" height="430" loading="lazy" decoding="async" alt="Repository working tree with tracked project files and a dashed, ignored local layer of Q-prefixed files; index and commit contain no Q files; info/exclude ignores the layer; hooks run the delegate then qp check --staged before commit; a mirror restores the layer; three family cards QDev, QHPC and QMath.">
+        <img src="assets/img/local-layer-dark.svg?v=0.1.0" width="960" height="430" loading="lazy" decoding="async" alt="Repository working tree with tracked project files and a dashed, ignored local layer of Q-prefixed files; index and commit contain no Q files; info/exclude ignores the layer; hooks run the delegate then qp check --staged before commit; a mirror restores the layer; three family cards QDev, QHPC and QMath.">
       </figure>
       <div class="layer-body">
         <p>Q-prefixed protocol files are ignored through <code>&lt;git-common-dir&gt;/info/exclude</code>, so the index and every commit contain no Q files. Hooks in <code>&lt;git-common-dir&gt;/qprotocol/hooks</code> run the recorded delegate first, then <code>qp check --staged</code> before a commit. A mirror in <code>&lt;gitdir&gt;/qprotocol/layer/</code> is what <code>qp restore</code> uses.</p>
@@ -230,7 +248,10 @@
         <figure class="port gate-figure">
           <div class="port-frame">
             <div class="port-plate">
-              <img src="assets/img/gate.gif" width="960" height="480" loading="lazy" decoding="async" alt="Terminal recording of a git commit blocked by the pre-commit hook running qp check --staged, then passing after the declared state is fixed.">
+              <video id="gateVideo" data-viz muted loop playsinline preload="none" poster="assets/img/gate-poster.jpg?v=0.1.0" width="960" height="480" aria-label="Terminal recording of a git commit blocked by the pre-commit hook running qp check --staged, then passing after the declared state is fixed.">
+                <source src="assets/img/gate.webm?v=0.1.0" type="video/webm">
+                <source src="assets/img/gate.mp4?v=0.1.0" type="video/mp4">
+              </video>
               <span class="port-glare" aria-hidden="true"></span>
             </div>
             <span class="port-tag">Gate port 02</span>
@@ -248,6 +269,11 @@
               </span>
               <code class="fail-code">FAIL layer path tracked</code>
               <span class="exit exit--bad">exit 1 / violation</span>
+              <button class="viz-toggle" type="button" data-viz-toggle="gateVideo" aria-label="Play animation">
+                <svg class="viz-icon viz-icon--play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.4 10.2 6 3 10.6Z"/></svg>
+                <svg class="viz-icon viz-icon--pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 1.8h2.4v8.4H2.6zM7 1.8h2.4v8.4H7z"/></svg>
+                <span class="viz-text">Play</span>
+              </button>
             </div>
             <p>The gate bites: <code>git add -f QAGENTS.md</code> trips <code>qp check --staged</code> and the pre-commit hook blocks the commit (<code>FAIL layer path tracked</code>). After <code>git reset -q QAGENTS.md</code> and staging only <code>app.py</code>, the commit passes.</p>
           </figcaption>
@@ -316,7 +342,7 @@
         <p class="section-lead">Extensions install only after a core exists, on request with <code>qp add qdebug|qmeasure|qbench [--dry-run]</code>.</p>
       </header>
       <p class="section-note">Compatibility is enforced by <code>qp</code>: QMeasure is refused on QMath because Qdinger validates its own <code>QSTATE.md</code> rows. Every installed extension check runs in <code>qp check</code>.</p>
-      <div class="table-scroll">
+      <div class="table-scroll" role="region" aria-label="Extensions after the core" tabindex="0">
         <table class="extensions-table reg">
           <caption class="sr-only">Extensions, roles, local files and compatible cores</caption>
           <thead>
@@ -330,21 +356,21 @@
           <tbody>
             <tr>
               <th scope="row"><a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/QDebug/README.md" aria-label="Read the QDebug README on GitHub">QDebug <span aria-hidden="true">↗</span></a></th>
-              <td data-label="Role">Defect cycle</td>
-              <td data-label="Local files"><code>QBUGS.md</code></td>
-              <td data-label="Compatible cores">QDev, QHPC, QMath</td>
+              <td>Defect cycle</td>
+              <td><code>QBUGS.md</code></td>
+              <td>QDev, QHPC, QMath</td>
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/QMeasure/README.md" aria-label="Read the QMeasure README on GitHub">QMeasure <span aria-hidden="true">↗</span></a></th>
-              <td data-label="Role">Measurement provenance</td>
-              <td data-label="Local files"><code>QMEASURE.json</code></td>
-              <td data-label="Compatible cores">QDev, QHPC (not QMath)</td>
+              <td>Measurement provenance</td>
+              <td><code>QMEASURE.json</code></td>
+              <td>QDev, QHPC (not QMath)</td>
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/QBench/README.md" aria-label="Read the QBench README on GitHub">QBench <span aria-hidden="true">↗</span></a></th>
-              <td data-label="Role">Local benchmark declaration and coherence check</td>
-              <td data-label="Local files"><code>Qbench/qbench.json</code>, <code>Qbench/&lt;id&gt;/</code></td>
-              <td data-label="Compatible cores">QDev, QHPC, QMath</td>
+              <td>Local benchmark declaration and coherence check</td>
+              <td><code>Qbench/qbench.json</code>, <code>Qbench/&lt;id&gt;/</code></td>
+              <td>QDev, QHPC, QMath</td>
             </tr>
           </tbody>
         </table>
@@ -362,7 +388,7 @@
       <div class="swarm-body">
         <p>No bundled LLM wrapper, no proprietary orchestration engine, no leash on which model you run. Because it lives beside your execution stack instead of inside it, any agent that can read <code>QAGENTS.md</code> and run <code>git commit</code> plays by the same rules.</p>
         <p class="list-label">Auto-discovery and family commands from <code>install_qp.py</code>:</p>
-        <ul class="tool-list">
+        <ul class="tool-list" role="list">
           <li>OpenCode</li>
           <li>Claude Code</li>
           <li>Cursor</li>
@@ -395,7 +421,7 @@
           </div>
           <p class="proof-note">Exit 0 means every check passes; exit 1 means failure. On Windows, give it about 2 minutes.</p>
         </div>
-        <ul class="proof-list">
+        <ul class="proof-list" role="list">
           <li><strong>CI:</strong> the same command runs on Linux, Windows and macOS, plus the declared minimum Python 3.8 on Ubuntu in <a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/.github/workflows/selftest.yml"><code>.github/workflows/selftest.yml</code></a>.</li>
           <li><strong><code>qp check</code> and <code>qp verify</code>:</strong> exit <code>0</code> when consistent, <code>1</code> on a violation, and <code>2</code> on a configuration error or a missing layer.</li>
           <li><strong><code>qp status</code>:</strong> exits <code>0</code> when the layer is present and <code>2</code> when absent.</li>
@@ -412,9 +438,9 @@
         <h2 id="quickstart-title">Quickstart</h2>
         <p class="section-lead">Two moves: install <code>qp</code> from the checkout, then initialize a family inside your project's Git repository.</p>
       </header>
-      <ol class="quickstart-steps">
+      <ol class="quickstart-steps" role="list">
         <li id="quickstart-install">
-          <h3><span class="step-num" aria-hidden="true">1</span> <span>Install <code>qp</code> from the checkout.</span></h3>
+          <h3><span class="step-num">1</span> <span>Install <code>qp</code> from the checkout.</span></h3>
           <div class="cmd">
             <div class="cmd-bar">
               <span class="cmd-title">Terminal</span>
@@ -428,7 +454,7 @@ qp --version</code></pre>
           </div>
         </li>
         <li id="quickstart-init">
-          <h3><span class="step-num" aria-hidden="true">2</span> <span>Open your project's Git repository.</span></h3>
+          <h3><span class="step-num">2</span> <span>Open your project's Git repository.</span></h3>
           <p class="qs-text">For a new project, run <code>git init -b main</code>, then set the local Git identity with <code>git config user.name</code> and <code>git config user.email</code>.</p>
           <div class="cmd">
             <div class="cmd-bar">
@@ -446,9 +472,10 @@ qp verify</code></pre>
           <p class="qs-text">The contract author writes the family contract and stops. After your go, the main session runs <code>qp verify</code>, opens <code>QAGENTS.md</code>, and commits are normal project commits made through the pre-commit hook.</p>
         </li>
       </ol>
-      <ul class="quickstart-notes">
+      <ul class="quickstart-notes" role="list">
         <li><strong>Windows:</strong> the launcher is written to <code>~/.local/bin</code> as <code>qp.cmd</code>; add that folder to your <code>PATH</code>.</li>
         <li><strong>Auto-discovery and family commands:</strong> <code>install_qp.py</code> writes the auto-discovery rule and user-scope <code>/qdev</code>, <code>/qhpc</code> and <code>/qmath</code> commands for OpenCode, Claude Code, Cursor, Google Antigravity and Grok Build. <code>--no-agent-rules</code> skips the rule, <code>--no-agent-commands</code> skips the commands, and <code>--rules-only</code> applies only the rule. To remove the rule, delete the marked block or the dedicated rule file; <code>qp prompt &lt;family&gt;</code> remains the fallback.</li>
+        <li><strong>Grok Build:</strong> the Agents Window does not read rule files: paste the rule into Customize → Rules, and note that skills load from <code>~/.agents/skills/</code> (see the <a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/docs/commands.md">Commands docs</a>).</li>
         <li><strong>Other installers:</strong> <code>uv tool install .</code> and <code>pipx install .</code> work from this checkout, but may need network access for the build backend. "No network" applies to <code>install_qp.py</code> and the checks.</li>
       </ul>
     </div>
@@ -461,7 +488,7 @@ qp verify</code></pre>
         <h2 id="fine-print-title">Things to keep in mind</h2>
         <p class="section-lead">Read this before you hand over the keys.</p>
       </header>
-      <ul class="fine-print-list">
+      <ul class="fine-print-list" role="list">
         <li>
           <h3>This is your rig, not a shared mainframe.</h3>
           <p>The layer lives per clone or linked worktree. Nobody else sees it, and your collaborators will not magically inherit your discipline.</p>
@@ -503,7 +530,7 @@ qp verify</code></pre>
       <p class="footer-more">More repositories on <a href="https://github.com/MardokHPC">GitHub</a>.</p>
     </div>
     <nav aria-label="Footer">
-      <ul class="footer-links">
+      <ul class="footer-links" role="list">
         <li><a href="https://github.com/MardokHPC/Q-PROTOKOL">GitHub repo</a></li>
         <li><a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/README.md">README</a></li>
         <li><a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/docs/commands.md">Commands docs</a></li>
