@@ -7,6 +7,11 @@
 <meta name="description" content="A local work protocol for coding agents: a written contract before code, a commit gate at commit time, and a private layer that never enters Git.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0F14">
+<script>
+/* Pre-paint gate lock: lock scroll, keep the fragment for after the gate, start at the top. */
+(function () { var d = document.documentElement; d.classList.add("gate-closed"); try { history.scrollRestoration = "manual"; } catch (e) {} window.__brassGate = { hash: location.hash || "", opened: false }; try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); } })();
+</script>
+<noscript><style>.brass-gate, .bg-stage, .stage-dock { display: none !important; }</style></noscript>
 <meta name="google-site-verification" content="rfLQ8c-PX7QS-N8P0sr1NzSTOE3oAU126c5wvXQEr5k">
 <link rel="canonical" href="https://mardokhpc.github.io/">
 <meta property="og:type" content="website">
@@ -49,6 +54,67 @@
 </script>
 </head>
 <body>
+<div class="bg-stage" id="bgStage" aria-hidden="true">
+  <div id="adFrame"></div>
+  <img class="bg-poster" id="adPoster" alt="" aria-hidden="true" decoding="async">
+  <span class="bg-veil"></span>
+</div>
+
+<div class="brass-gate" id="brassGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-scene" aria-hidden="true">
+    <div class="gate-vault">
+      <div class="gate-light"></div>
+      <div class="gate-door gate-door--l"><span class="gate-slits gate-slits--l"></span></div>
+      <div class="gate-door gate-door--r"><span class="gate-slits gate-slits--r"></span></div>
+      <div class="gate-lock">
+        <div class="gate-wheel">
+          <svg viewBox="0 0 120 120" focusable="false">
+            <defs>
+              <radialGradient id="gateWheelBrass" cx="38%" cy="30%" r="78%">
+                <stop offset="0%" stop-color="#F6D28A"/>
+                <stop offset="42%" stop-color="#C8923A"/>
+                <stop offset="100%" stop-color="#6B4B1A"/>
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="60" r="45" fill="none" stroke="url(#gateWheelBrass)" stroke-width="10"/>
+            <circle cx="60" cy="60" r="45" fill="none" stroke="#2A1E0A" stroke-width="1.4" opacity=".55"/>
+            <circle cx="60" cy="60" r="40" fill="none" stroke="#F3C97B" stroke-width="1" opacity=".35"/>
+            <g stroke="url(#gateWheelBrass)" stroke-width="7" stroke-linecap="round">
+              <line x1="60" y1="60" x2="60" y2="18"/>
+              <line x1="60" y1="60" x2="96.4" y2="39"/>
+              <line x1="60" y1="60" x2="96.4" y2="81"/>
+              <line x1="60" y1="60" x2="60" y2="102"/>
+              <line x1="60" y1="60" x2="23.6" y2="81"/>
+              <line x1="60" y1="60" x2="23.6" y2="39"/>
+            </g>
+            <circle cx="60" cy="60" r="14" fill="url(#gateWheelBrass)" stroke="#2A1E0A" stroke-width="1.5"/>
+            <circle cx="60" cy="60" r="5" fill="#1A1206"/>
+            <circle cx="60" cy="60" r="2" fill="#F6D28A" opacity=".7"/>
+            <circle cx="60" cy="15" r="5" fill="url(#gateWheelBrass)" stroke="#2A1E0A" stroke-width="1"/>
+            <circle cx="60" cy="105" r="5" fill="url(#gateWheelBrass)" stroke="#2A1E0A" stroke-width="1"/>
+          </svg>
+        </div>
+        <span class="gate-bolt gate-bolt--n"></span>
+        <span class="gate-bolt gate-bolt--e"></span>
+        <span class="gate-bolt gate-bolt--s"></span>
+        <span class="gate-bolt gate-bolt--w"></span>
+      </div>
+      <span class="gate-steam gate-steam--a"></span>
+      <span class="gate-steam gate-steam--b"></span>
+      <span class="gate-steam gate-steam--c"></span>
+    </div>
+    <span class="gate-flash"></span>
+  </div>
+  <div class="gate-plate">
+    <p class="gate-kicker">Q-PROTOKOL / THE BRASS GATE</p>
+    <h2 class="gate-title" id="gateTitle">The Brass Gate</h2>
+    <button class="gate-enter" id="gateEnter" type="button" aria-describedby="gateEnterSub">
+      <span class="gate-enter-label">ENTER &mdash; SOUND ON</span>
+      <span class="gate-enter-sub" id="gateEnterSub">audio at full volume</span>
+    </button>
+  </div>
+</div>
+
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -70,7 +136,7 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
   <section id="top" class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
@@ -543,5 +609,22 @@ qp verify</code></pre>
     <p class="footer-legal"><a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/LICENSE">MIT License</a>. Version 0.1.0. Q-PROTOKOL by MardokHPC.</p>
   </div>
 </footer>
+
+<div class="stage-dock" id="stageDock" role="group" aria-label="Background video and audio">
+  <button class="dock-btn dock-mute" id="adMute" type="button" aria-label="Mute background audio">
+    <svg class="dock-icon dock-icon--vol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 6h2.4L8 3v10L4.4 10H2z"/><path d="M10.4 5.2a4 4 0 0 1 0 5.6M12.2 3.4a6.4 6.4 0 0 1 0 9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <svg class="dock-icon dock-icon--mute" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 6h2.4L8 3v10L4.4 10H2z"/><path d="M10.5 6l4 4M14.5 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span class="dock-text">Mute</span>
+  </button>
+  <label class="dock-vol">
+    <span class="sr-only">Background audio volume</span>
+    <input id="adVolume" type="range" min="0" max="100" step="1" value="100">
+  </label>
+  <button class="dock-btn dock-pause" id="adPause" type="button" aria-label="Play background video">
+    <svg class="dock-icon dock-icon--play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.4 10.2 6 3 10.6Z"/></svg>
+    <svg class="dock-icon dock-icon--pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 1.8h2.4v8.4H2.6zM7 1.8h2.4v8.4H7z"/></svg>
+    <span class="dock-text">Play</span>
+  </button>
+</div>
 </body>
 </html>
