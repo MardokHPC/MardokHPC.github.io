@@ -44,10 +44,25 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--head-h) + 1.25rem);
+  scrollbar-gutter: stable;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+}
+
+/* Gate closed: full scroll lock, body fixed keeps iOS from scrolling the page. */
+html.gate-closed {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html.gate-closed body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 body {
@@ -395,18 +410,161 @@ h3 {
 .section-link:hover { color: var(--amber); text-decoration: underline; }
 .section-link:hover::after { transform: translateX(2px); }
 
+/* Fixed ad stage --------------------------------------------------------- */
+
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #07090C;
+}
+/* YouTube iframe scaled to cover 16:9: one axis always overflows the viewport. */
+.bg-stage iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
+  border: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+/* Static fallback poster (YouTube thumbnail hotlink, never copied into the repo). */
+.bg-poster {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: none;
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.bg-stage.is-poster .bg-poster { display: block; }
+.bg-stage.is-poster-missing .bg-poster { visibility: hidden; }
+/* Flat scrim first, then vignette and top/bottom gradient: no filter on the full-screen iframe. */
+.bg-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(11, 15, 20, .2), rgba(11, 15, 20, .2)),
+    radial-gradient(120% 105% at 50% 42%, rgba(11, 15, 20, 0) 34%, rgba(11, 15, 20, .58) 100%),
+    linear-gradient(180deg, rgba(11, 15, 20, .34) 0%, rgba(11, 15, 20, .10) 26%, rgba(11, 15, 20, .12) 68%, rgba(11, 15, 20, .50) 100%);
+}
+
 /* Hero ------------------------------------------------------------------- */
 
 .hero {
-  padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(2.25rem, 5vw, 4rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(1.65rem, 2.8vw, 2.1rem) clamp(1.5rem, 3vw, 2.25rem);
+  /* In-flow scrim under the hero copy; the right side stays light so the ad shows through. */
+  background: linear-gradient(90deg, rgba(11, 15, 20, .82) 0%, rgba(11, 15, 20, .80) 50%, rgba(11, 15, 20, .20) 70%, rgba(11, 15, 20, .03) 100%);
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(1.75rem, 3.4vw, 3rem);
   align-items: start;
 }
+
+/* Lifecycle flow --------------------------------------------------------- */
+
+.lifecycle {
+  position: relative;
+  z-index: 1;
+  margin: .65rem 0 0;
+  padding: .7rem .95rem .55rem;
+  border: 1px solid rgba(200, 146, 58, .28);
+  border-radius: 12px;
+  background: rgba(11, 15, 20, .9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+.lifecycle-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .3rem;
+}
+.lifecycle-label {
+  color: var(--brass-hi);
+  font: 700 .7rem/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.flow-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.flow-svg { display: block; width: 100%; height: auto; }
+.flow-svg--compact { display: none; }
+.flow-node rect, .flow-node .flow-node-main, .flow-node .flow-node-sub,
+.flow-line, .flow-edge-label {
+  transition: stroke .25s ease, fill .25s ease;
+}
+.flow-node rect { fill: rgba(12, 17, 23, .94); stroke: #3A4756; stroke-width: 1.4; }
+.flow-node .flow-node-main {
+  fill: var(--text-soft);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 12px;
+}
+.flow-node .flow-node-sub {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 11.5px;
+}
+.flow-node.is-done rect { stroke: rgba(200, 146, 58, .6); }
+.flow-node.is-done .flow-node-main { fill: var(--bone); }
+.flow-node.is-active rect { stroke: var(--amber); stroke-width: 2.2; fill: rgba(200, 146, 58, .2); }
+.flow-node.is-active .flow-node-main { fill: var(--bone); }
+.flow-node--fail.is-active rect { stroke: var(--red); fill: rgba(255, 90, 78, .18); }
+.flow-node--fail.is-active .flow-node-main { fill: #FFD1CC; }
+.flow-node--fail.is-done rect { stroke: rgba(255, 90, 78, .6); fill: rgba(255, 90, 78, .09); }
+.flow-node--fail.is-done .flow-node-main { fill: #FF9A92; }
+.flow-line {
+  fill: none;
+  stroke: #3A4756;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  marker-end: url(#flow-arrow-base);
+}
+.flow-edge.is-done .flow-line { stroke: #C8923A; marker-end: url(#flow-arrow-done); }
+.flow-edge.is-active .flow-line { stroke: var(--amber); stroke-width: 2; marker-end: url(#flow-arrow-active); }
+.flow-edge--fail.is-done .flow-line { stroke: rgba(255, 90, 78, .7); marker-end: url(#flow-arrow-fail); }
+.flow-edge--fail.is-active .flow-line { stroke: var(--red); marker-end: url(#flow-arrow-fail); }
+.flow-edge-label {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 11.5px;
+}
+.flow-edge.is-done .flow-edge-label { fill: var(--brass-hi); }
+.flow-edge.is-active .flow-edge-label { fill: var(--amber); }
+.flow-edge--fail.is-done .flow-edge-label { fill: #FF9A92; }
+.flow-edge--fail.is-active .flow-edge-label { fill: var(--red); }
+/* Static state (no JS, reduced motion or paused before start): success path highlighted, violation branch dim red. */
+.lifecycle:not(.is-running) .flow-node--ok rect { stroke: var(--brass-hi); fill: rgba(200, 146, 58, .16); }
+.lifecycle:not(.is-running) .flow-node--ok .flow-node-main { fill: var(--bone); }
+.lifecycle:not(.is-running) .flow-node--ok .flow-node-sub { fill: var(--text-soft); }
+.lifecycle:not(.is-running) .flow-node--fail rect { stroke: rgba(255, 90, 78, .55); fill: rgba(255, 90, 78, .06); }
+.lifecycle:not(.is-running) .flow-node--fail .flow-node-main { fill: #FF9A92; }
+.lifecycle:not(.is-running) .flow-edge--ok .flow-line { stroke: var(--amber); marker-end: url(#flow-arrow-active); }
+.lifecycle:not(.is-running) .flow-edge--ok .flow-edge-label { fill: var(--amber); }
+.lifecycle:not(.is-running) .flow-edge--fail .flow-line { stroke: rgba(255, 90, 78, .55); marker-end: url(#flow-arrow-fail); }
+.lifecycle:not(.is-running) .flow-edge--fail .flow-edge-label { fill: #FF9A92; }
 
 .hero-copy { min-width: 0; }
 .hero-copy h1 { margin-bottom: 1rem; }
@@ -566,23 +724,25 @@ h3 {
 .port-foot {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: .75rem 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
   align-items: start;
-  padding-top: .9rem;
+  margin-top: .85rem;
+  padding: .9rem 1rem 1rem;
+  border: 1px solid rgba(200, 146, 58, .16);
+  border-radius: 0 0 14px 14px;
+  /* Dark plate under the readout text so it stays AA over bright ad frames. */
+  background: rgba(11, 15, 20, .8);
 }
-.port-text { order: 1; min-width: 0; }
+.port-text { min-width: 0; }
 .manometer {
   position: relative;
   z-index: 3;
-  order: 2;
-  justify-self: end;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: .3rem;
-  width: clamp(172px, 15.5vw, 188px);
-  margin-top: -26px;
+  width: 164px;
   flex: none;
 }
 .port figcaption {
@@ -624,6 +784,22 @@ h3 {
   border-color: var(--amber);
   color: #0B0F14;
 }
+.manometer.is-fail .manometer-plate {
+  background: rgba(255, 90, 78, .16);
+  border-color: var(--red);
+  color: var(--red);
+}
+.manometer.is-fail .manometer-note { color: var(--red); }
+.manometer.is-fail .gauge-arc { stroke: var(--red); }
+.manometer.is-fail .gauge-needle line { stroke: var(--red); }
+.manometer.is-fail svg { animation: gauge-shake .36s linear; }
+@keyframes gauge-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
 .manometer-note {
   color: var(--muted);
   font: 600 .7rem/1.3 var(--mono);
@@ -649,9 +825,14 @@ h3 {
 
 /* Sections --------------------------------------------------------------- */
 
+/* Content sits above the fixed stage; sections stay opaque enough for AA over any ad frame. */
+main, .site-footer { position: relative; z-index: 1; }
+main:focus { outline: none; }
+
 .sec {
   padding-block: clamp(3.5rem, 5vw, 4.5rem);
   border-top: 1px solid var(--line);
+  background: rgba(11, 15, 20, .88);
 }
 
 .sec-head {
@@ -869,6 +1050,30 @@ h3 {
   color: var(--text-bright);
   font-size: .94rem;
   line-height: 1.62;
+}
+
+.gate-gauge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .85rem 1rem;
+  border: 1px solid rgba(200, 146, 58, .28);
+  border-radius: 10px;
+  background: rgba(11, 15, 20, .9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+.gate-gauge .manometer { width: 164px; }
+.gate-gauge-title {
+  flex: 0 1 auto;
+  color: var(--amber);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.4vw, 2.35rem);
+  line-height: .95;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .1);
 }
 
 /* Doors ------------------------------------------------------------------ */
@@ -1271,7 +1476,9 @@ h3 {
 
 .site-footer {
   margin-top: clamp(1.5rem, 4vw, 3rem);
-  padding-block: clamp(2rem, 4vw, 2.75rem);
+  padding-top: clamp(2rem, 4vw, 2.75rem);
+  /* Bottom room for the fixed dock plus the device safe area. */
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
   border-top: 1px solid rgba(200, 146, 58, .38);
   background: #080B0F;
 }
@@ -1349,11 +1556,394 @@ h3 {
 .not-found .hero-actions { margin-bottom: 0; }
 .page-404 .site-header { position: static; }
 
+/* Stage dock: always-visible background video and audio controls --------- */
+
+.stage-dock {
+  position: fixed;
+  right: clamp(.6rem, 2vw, 1.2rem);
+  bottom: calc(clamp(.6rem, 2vw, 1.2rem) + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  max-width: calc(100vw - 1.2rem);
+  padding: .3rem;
+  border: 1px solid rgba(200, 146, 58, .48);
+  border-radius: 12px;
+  background: rgba(11, 15, 20, .95);
+  box-shadow: 0 16px 36px -16px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .35rem .65rem;
+  border: 1px solid rgba(200, 146, 58, .48);
+  border-radius: 8px;
+  background: rgba(20, 27, 35, .88);
+  color: var(--bone);
+  font: 700 .7rem/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .12s ease;
+}
+.dock-btn:hover {
+  border-color: var(--brass-hi);
+  background: rgba(200, 146, 58, .18);
+}
+.dock-btn.is-playing {
+  border-color: var(--brass-hi);
+  background: rgba(200, 146, 58, .2);
+  color: var(--bone);
+}
+.dock-icon { width: 13px; height: 13px; fill: currentColor; flex: none; }
+.dock-icon--mute, .dock-icon--pause { display: none; }
+.dock-mute.is-muted .dock-icon--vol { display: none; }
+.dock-mute.is-muted .dock-icon--mute { display: block; }
+.dock-pause.is-playing .dock-icon--play { display: none; }
+.dock-pause.is-playing .dock-icon--pause { display: block; }
+/* Mute is always the solid brass control of the dock, even on mobile. */
+.dock-mute {
+  border-color: #E8B25A;
+  background: linear-gradient(180deg, #F0C06B 0%, var(--brass-hi) 24%, var(--brass) 70%, #A8782C 100%);
+  color: #0B0F14;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(0, 0, 0, .22),
+    0 8px 18px -12px rgba(232, 178, 90, .85);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .2);
+}
+.dock-mute:hover {
+  border-color: #F6D28A;
+  background: linear-gradient(180deg, #F7D590 0%, #F0C070 24%, #D8A548 70%, #B4842E 100%);
+  color: #0B0F14;
+}
+.dock-mute:active { transform: translateY(1px); }
+.dock-mute.is-muted {
+  border-color: #F6D28A;
+  box-shadow: inset 0 0 0 2px rgba(11, 15, 20, .55), inset 0 1px 0 rgba(255, 255, 255, .4),
+    0 8px 18px -12px rgba(232, 178, 90, .85);
+}
+.dock-vol {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  padding: 0 .3rem;
+}
+.dock-vol input[type="range"] {
+  width: clamp(64px, 10vw, 104px);
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  accent-color: var(--brass-hi);
+  cursor: pointer;
+}
+/* Fallback mode: poster only, the Play button turns into the primary brass control. */
+.stage-dock.is-fallback .dock-pause {
+  border-color: #E8B25A;
+  background: linear-gradient(180deg, #F0C06B 0%, var(--brass-hi) 24%, var(--brass) 70%, #A8782C 100%);
+  color: #0B0F14;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 10px 22px -12px rgba(232, 178, 90, .85);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage-dock.is-fallback .dock-pause { animation: dock-pulse 2.4s ease-in-out infinite; }
+  @keyframes dock-pulse {
+    0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 0 rgba(232, 178, 90, 0), 0 10px 22px -12px rgba(232, 178, 90, .85); }
+    50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 5px rgba(232, 178, 90, .2), 0 10px 22px -12px rgba(232, 178, 90, .95); }
+  }
+}
+/* Short transparent shield shown right after the gate opens: swallows the second click/tap. */
+.gate-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: none;
+}
+.gate-shield.is-on { display: block; }
+
+/* Brass gate: entry overlay, forge light and brass wheel ------------------ */
+
+.brass-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.9rem, 3vh, 1.8rem);
+  width: 100%;
+  height: 100dvh;
+  padding: 1.25rem;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  background:
+    radial-gradient(90% 60% at 50% 104%, rgba(245, 130, 36, .3) 0%, rgba(180, 70, 20, .11) 38%, rgba(8, 10, 14, 0) 70%),
+    radial-gradient(120% 90% at 50% 50%, #10151C 0%, #07090D 62%, #04060A 100%);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.brass-gate[hidden] { display: none; }
+.brass-gate.is-opening { pointer-events: none; animation: gate-fade 1.1s linear both; }
+@keyframes gate-fade { 0%, 86% { opacity: 1; } 100% { opacity: 0; } }
+
+.gate-scene { position: relative; flex: none; }
+.gate-vault {
+  position: relative;
+  height: clamp(160px, 34vh, 360px);
+  aspect-ratio: 5 / 6.3;
+  overflow: hidden;
+  border-radius: 8px 8px 4px 4px;
+  background: #0A0D11;
+  perspective: 900px;
+  perspective-origin: 50% 46%;
+  box-shadow:
+    0 0 0 8px #1B222B,
+    0 0 0 10px rgba(200, 146, 58, .62),
+    0 0 0 14px #10151B,
+    0 0 0 15px rgba(200, 146, 58, .2),
+    0 36px 70px -20px rgba(0, 0, 0, .95),
+    0 0 70px rgba(245, 165, 36, .16);
+}
+.gate-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(72% 58% at 50% 64%, #FFF1CF 0%, #FFC35C 22%, #F58A24 46%, #9A3D10 72%, #2A0E04 100%);
+  opacity: .35;
+  transition: opacity .5s ease .32s;
+}
+.brass-gate.is-opening .gate-light { opacity: 1; }
+
+.gate-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .4) 0%, rgba(0, 0, 0, 0) 14%, rgba(255, 255, 255, .05) 46%, rgba(0, 0, 0, .3) 100%),
+    linear-gradient(180deg, #323C48 0%, #1B232C 22%, #2A333E 46%, #171E26 72%, #0F141A 100%);
+  box-shadow: inset 0 0 0 1px rgba(200, 146, 58, .24), inset 0 14px 22px rgba(0, 0, 0, .55);
+  transition: transform .62s cubic-bezier(.55, .06, .27, 1) .38s;
+  will-change: transform;
+}
+.gate-door--l { left: 0; transform-origin: 0 50%; border-radius: 8px 0 0 4px; }
+.gate-door--r { right: 0; transform-origin: 100% 50%; border-radius: 0 8px 4px 0; }
+.brass-gate.is-opening .gate-door--l { transform: rotateY(-84deg); }
+.brass-gate.is-opening .gate-door--r { transform: rotateY(84deg); }
+.gate-door::before {
+  content: "";
+  position: absolute;
+  inset: 8% 10%;
+  border: 1px solid rgba(200, 146, 58, .28);
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, transparent 0 30%, rgba(0, 0, 0, .45) 30% 32%, rgba(200, 146, 58, .18) 32% 33%, transparent 33% 64%, rgba(0, 0, 0, .45) 64% 66%, rgba(200, 146, 58, .18) 66% 67%, transparent 67% 100%);
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, .5);
+}
+.gate-door::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 7px 7px, #E8B25A 0 1.5px, #5E431A 2.3px, rgba(0, 0, 0, 0) 3.2px),
+    radial-gradient(circle at calc(100% - 7px) 7px, #E8B25A 0 1.5px, #5E431A 2.3px, rgba(0, 0, 0, 0) 3.2px);
+  background-size: 100% 30px;
+  background-repeat: repeat-y;
+  opacity: .8;
+}
+.gate-slits {
+  position: absolute;
+  top: 15%;
+  bottom: 15%;
+  width: 34px;
+  background: repeating-linear-gradient(90deg, #FFC35C 0 4px, rgba(245, 165, 36, 0) 4px 12px);
+  filter: drop-shadow(0 0 4px rgba(245, 165, 36, .85));
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  opacity: .9;
+}
+.gate-slits--l { left: 26px; }
+.gate-slits--r { right: 26px; }
+
+.gate-lock {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 46%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  transition: opacity .26s ease .5s, transform .26s ease .5s;
+}
+.gate-lock::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 146, 58, .6);
+  background: radial-gradient(circle at 38% 32%, #3A4450 0%, #1D242D 55%, #0D1218 100%);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.brass-gate.is-opening .gate-lock { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
+.gate-wheel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .6));
+  transition: transform .62s cubic-bezier(.22, .8, .25, 1);
+}
+.gate-wheel svg { display: block; width: 100%; height: 100%; }
+.brass-gate.is-opening .gate-wheel { transform: rotate(215deg); }
+.gate-bolt {
+  position: absolute;
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #F3C97B 0%, #C8923A 45%, #5E431A 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .7), 0 0 0 1px rgba(0, 0, 0, .45);
+  transition: transform .26s ease-in, opacity .26s ease-in;
+}
+.gate-bolt--n { top: 4%; left: 50%; margin-left: -5%; }
+.gate-bolt--s { bottom: 4%; left: 50%; margin-left: -5%; }
+.gate-bolt--w { left: 4%; top: 50%; margin-top: -5%; }
+.gate-bolt--e { right: 4%; top: 50%; margin-top: -5%; }
+.brass-gate.is-opening .gate-bolt--n { transform: translateY(44%) scale(.4); opacity: 0; }
+.brass-gate.is-opening .gate-bolt--s { transform: translateY(-44%) scale(.4); opacity: 0; }
+.brass-gate.is-opening .gate-bolt--w { transform: translateX(44%) scale(.4); opacity: 0; }
+.brass-gate.is-opening .gate-bolt--e { transform: translateX(-44%) scale(.4); opacity: 0; }
+
+.gate-steam {
+  position: absolute;
+  z-index: 5;
+  width: 46%;
+  aspect-ratio: 1.5;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 232, 196, .55) 0%, rgba(255, 210, 150, .22) 45%, rgba(255, 210, 150, 0) 100%);
+  filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+}
+.gate-steam--a { left: 2%; bottom: 16%; }
+.gate-steam--b { right: 0; bottom: 26%; width: 38%; }
+.gate-steam--c { left: 28%; bottom: 6%; width: 40%; }
+.brass-gate.is-opening .gate-steam--a { animation: gate-steam-a 1s ease-out .22s both; }
+.brass-gate.is-opening .gate-steam--b { animation: gate-steam-b 1s ease-out .34s both; }
+.brass-gate.is-opening .gate-steam--c { animation: gate-steam-c 1s ease-out .4s both; }
+@keyframes gate-steam-a {
+  0% { opacity: 0; transform: translate3d(0, 14%, 0) scale(.6); }
+  35% { opacity: .85; }
+  100% { opacity: 0; transform: translate3d(-8%, -70%, 0) scale(1.35); }
+}
+@keyframes gate-steam-b {
+  0% { opacity: 0; transform: translate3d(0, 16%, 0) scale(.55); }
+  40% { opacity: .75; }
+  100% { opacity: 0; transform: translate3d(10%, -78%, 0) scale(1.3); }
+}
+@keyframes gate-steam-c {
+  0% { opacity: 0; transform: translate3d(0, 10%, 0) scale(.6); }
+  45% { opacity: .8; }
+  100% { opacity: 0; transform: translate3d(0, -64%, 0) scale(1.45); }
+}
+.gate-flash {
+  position: absolute;
+  inset: -30%;
+  z-index: 6;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 240, 205, .95) 0%, rgba(255, 190, 90, .62) 34%, rgba(245, 140, 30, .22) 58%, rgba(245, 140, 30, 0) 78%);
+  opacity: 0;
+}
+.brass-gate.is-opening .gate-flash { animation: gate-flash .95s ease-out .3s both; }
+@keyframes gate-flash {
+  0% { opacity: 0; transform: scale(.6); }
+  70% { opacity: 1; transform: scale(1); }
+  100% { opacity: .95; transform: scale(1.06); }
+}
+.brass-gate.is-rattled .gate-scene { animation: gate-rattle .36s linear; }
+@keyframes gate-rattle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-4px, 1px, 0) rotate(-.4deg); }
+  30% { transform: translate3d(4px, -1px, 0) rotate(.4deg); }
+  45% { transform: translate3d(-3px, 0, 0); }
+  60% { transform: translate3d(3px, 1px, 0); }
+  80% { transform: translate3d(-1px, 0, 0); }
+}
+.brass-gate.is-rattled .gate-enter { animation: gate-pulse .5s ease; }
+@keyframes gate-pulse {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.045); }
+}
+
+.gate-plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  text-align: center;
+}
+.gate-kicker {
+  color: var(--brass);
+  font: 700 .68rem/1.5 var(--mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.gate-title {
+  color: var(--bone);
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+  line-height: 1.1;
+}
+.gate-enter {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .28rem;
+  min-height: 60px;
+  min-width: 44px;
+  margin-top: .35rem;
+  padding: .8rem 2rem;
+  border: 1px solid #E8B25A;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #F0C06B 0%, var(--brass-hi) 24%, var(--brass) 70%, #A8782C 100%);
+  color: #0B0F14;
+  font-family: var(--mono);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(0, 0, 0, .28),
+    0 14px 30px -14px rgba(232, 178, 90, .75), 0 0 0 4px rgba(200, 146, 58, .12);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.gate-enter:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.gate-enter:active { transform: translateY(0); }
+.gate-enter:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+.gate-enter-label { font-size: .92rem; font-weight: 700; line-height: 1.2; letter-spacing: .1em; }
+.gate-enter-sub { color: #0B0F14; font-size: .68rem; font-weight: 600; line-height: 1.2; letter-spacing: .08em; opacity: .82; }
+
 /* Responsive ------------------------------------------------------------- */
+
+@media (max-width: 1279px) {
+  .flow-svg--desktop { display: none; }
+  .flow-svg--compact { display: block; max-width: 400px; margin-inline: auto; }
+  .flow-svg--compact .flow-node .flow-node-main { font-size: 13.5px; }
+  .flow-svg--compact .flow-node .flow-node-sub,
+  .flow-svg--compact .flow-edge-label { font-size: 13px; }
+}
 
 @media (max-width: 1099px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
   .hero-instrument { max-width: 760px; }
+  .hero {
+    /* Scrim stays strong over the copy, then drops so the ad shows around the porthole. */
+    background: linear-gradient(180deg, rgba(11, 15, 20, .82) 0%, rgba(11, 15, 20, .79) 62%, rgba(11, 15, 20, .42) 80%, rgba(11, 15, 20, .12) 100%);
+  }
 }
 
 @media (max-width: 1000px) {
@@ -1390,13 +1980,15 @@ h3 {
     gap: .7rem;
     padding-top: .75rem;
   }
-  .manometer {
-    order: 1;
-    width: 160px;
-    margin-top: -19px;
-  }
-  .port-text { order: 2; }
   .cmd pre { padding: .9rem .95rem 1rem; font-size: .8125rem; }
+}
+
+@media (max-width: 560px) {
+  .lifecycle { padding: .6rem .4rem .7rem; }
+  .lifecycle-head { padding-inline: .55rem; }
+  .gate-gauge { flex-direction: column; gap: .55rem; text-align: center; }
+  .gate-gauge-title { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+  .gate-gauge .manometer { width: 156px; }
 }
 
 @media (max-width: 560px) {
@@ -1404,6 +1996,11 @@ h3 {
   .hero-actions .btn { width: 100%; }
   .panel::before, .panel::after { display: none; }
   .quickstart-steps > li { padding-left: .85rem; }
+  .stage-dock { gap: .2rem; padding: .25rem; }
+  .dock-btn { padding: .35rem .5rem; font-size: .7rem; letter-spacing: .04em; }
+  .dock-vol { padding: 0 .2rem; }
+  .dock-vol input[type="range"] { width: 60px; }
+  .gate-enter { padding: .75rem 1.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1416,6 +2013,13 @@ h3 {
   .port-frame::after { animation: none !important; opacity: 0; }
   .gate-readout.is-live .gear { animation: none !important; }
   .gauge-needle { transition: none !important; }
+  .manometer.is-fail svg { animation: none !important; }
+  .flow-node rect, .flow-node .flow-node-main, .flow-node .flow-node-sub,
+  .flow-line, .flow-edge-label { transition: none !important; }
   .btn--brass:hover, .btn--ghost:hover { transform: none; }
   .section-link:hover::after { transform: none; }
+  .gate-enter:hover, .brass-gate.is-rattled .gate-enter { transform: none; }
+  .brass-gate.is-rattled .gate-scene { animation: none !important; }
+  .stage-dock.is-fallback .dock-pause { animation: none !important; }
+  .gate-door, .gate-light, .gate-lock, .gate-wheel, .gate-bolt, .gate-steam, .gate-flash { transition-delay: 0s !important; animation-delay: 0s !important; }
 }
