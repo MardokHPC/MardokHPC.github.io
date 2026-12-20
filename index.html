@@ -60,56 +60,13 @@
 </div>
 
 <div class="brass-gate" id="brassGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <div class="gate-scene" aria-hidden="true">
-    <div class="gate-vault">
-      <div class="gate-light"></div>
-      <div class="gate-door gate-door--l"><span class="gate-slits gate-slits--l"></span></div>
-      <div class="gate-door gate-door--r"><span class="gate-slits gate-slits--r"></span></div>
-      <div class="gate-lock">
-        <div class="gate-wheel">
-          <svg viewBox="0 0 120 120" focusable="false">
-            <defs>
-              <radialGradient id="gateWheelBrass" cx="38%" cy="30%" r="78%">
-                <stop offset="0%" stop-color="#F6D28A"/>
-                <stop offset="42%" stop-color="#C8923A"/>
-                <stop offset="100%" stop-color="#6B4B1A"/>
-              </radialGradient>
-            </defs>
-            <circle cx="60" cy="60" r="45" fill="none" stroke="url(#gateWheelBrass)" stroke-width="10"/>
-            <circle cx="60" cy="60" r="45" fill="none" stroke="#2A1E0A" stroke-width="1.4" opacity=".55"/>
-            <circle cx="60" cy="60" r="40" fill="none" stroke="#F3C97B" stroke-width="1" opacity=".35"/>
-            <g stroke="url(#gateWheelBrass)" stroke-width="7" stroke-linecap="round">
-              <line x1="60" y1="60" x2="60" y2="18"/>
-              <line x1="60" y1="60" x2="96.4" y2="39"/>
-              <line x1="60" y1="60" x2="96.4" y2="81"/>
-              <line x1="60" y1="60" x2="60" y2="102"/>
-              <line x1="60" y1="60" x2="23.6" y2="81"/>
-              <line x1="60" y1="60" x2="23.6" y2="39"/>
-            </g>
-            <circle cx="60" cy="60" r="14" fill="url(#gateWheelBrass)" stroke="#2A1E0A" stroke-width="1.5"/>
-            <circle cx="60" cy="60" r="5" fill="#1A1206"/>
-            <circle cx="60" cy="60" r="2" fill="#F6D28A" opacity=".7"/>
-            <circle cx="60" cy="15" r="5" fill="url(#gateWheelBrass)" stroke="#2A1E0A" stroke-width="1"/>
-            <circle cx="60" cy="105" r="5" fill="url(#gateWheelBrass)" stroke="#2A1E0A" stroke-width="1"/>
-          </svg>
-        </div>
-        <span class="gate-bolt gate-bolt--n"></span>
-        <span class="gate-bolt gate-bolt--e"></span>
-        <span class="gate-bolt gate-bolt--s"></span>
-        <span class="gate-bolt gate-bolt--w"></span>
-      </div>
-      <span class="gate-steam gate-steam--a"></span>
-      <span class="gate-steam gate-steam--b"></span>
-      <span class="gate-steam gate-steam--c"></span>
-    </div>
-    <span class="gate-flash"></span>
-  </div>
+  <video class="gate-video" id="gateOpenVideo" playsinline preload="auto" poster="assets/img/vault-gate-poster.jpg?v=0.1.0" src="assets/img/vault-gate.mp4?v=0.1.0" aria-hidden="true" tabindex="-1"></video>
   <div class="gate-plate">
     <p class="gate-kicker">Q-PROTOKOL / THE BRASS GATE</p>
     <h2 class="gate-title" id="gateTitle">The Brass Gate</h2>
     <button class="gate-enter" id="gateEnter" type="button" aria-describedby="gateEnterSub">
       <span class="gate-enter-label">ENTER</span>
-      <span class="gate-enter-sub" id="gateEnterSub">silent loop &mdash; no audio</span>
+      <span class="gate-enter-sub" id="gateEnterSub">sound on &mdash; the gate opens</span>
     </button>
   </div>
 </div>
