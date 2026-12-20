@@ -107,12 +107,12 @@
       gauge.classList.toggle("is-fail", failed);
       if (note) note.textContent = passed ? "gate passed" : failed ? "violation" : staged ? "staged" : "gate locked";
       gauge.setAttribute("aria-label", passed
-        ? "Gate proof gauge: gate passed, commit allowed"
+        ? "BS meter: gate passed, commit allowed"
         : failed
-          ? "Gate proof gauge: violation, commit blocked"
+          ? "BS meter: violation, commit blocked"
           : staged
-            ? "Gate proof gauge: staged, checks not run yet"
-            : "Gate proof gauge: gate locked");
+            ? "BS meter: staged, checks not run yet"
+            : "BS meter: gate locked");
     };
 
     var gaugeStateFor = function (t) {
