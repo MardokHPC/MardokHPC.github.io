@@ -1690,8 +1690,9 @@ main:focus { outline: none; }
 }
 .gate-title {
   color: var(--bone);
-  font-size: clamp(1.7rem, 5vw, 2.4rem);
-  line-height: 1.1;
+  font-size: clamp(1.7rem, 3.3vw, 2.95rem);
+  line-height: 1.02;
+  letter-spacing: .01em;
 }
 .gate-enter {
   position: relative;
@@ -1718,7 +1719,6 @@ main:focus { outline: none; }
 .gate-enter:active { transform: translateY(0); }
 .gate-enter:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
 .gate-enter-label { font-size: .92rem; font-weight: 700; line-height: 1.2; letter-spacing: .1em; }
-.gate-enter-sub { color: #0B0F14; font-size: .72rem; font-weight: 600; line-height: 1.25; letter-spacing: .08em; opacity: .95; }
 
 /* Responsive ------------------------------------------------------------- */
 
@@ -1791,6 +1791,7 @@ main:focus { outline: none; }
   .quickstart-steps > li { padding-left: .85rem; }
   .stage-dock { gap: .2rem; padding: .25rem; }
   .dock-btn { padding: .35rem .5rem; font-size: .7rem; letter-spacing: .04em; }
+  .gate-title { font-size: clamp(1.35rem, 7.1vw, 2rem); }
   .gate-enter { padding: .75rem 1.5rem; }
 }
 
