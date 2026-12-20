@@ -410,7 +410,7 @@ h3 {
 .section-link:hover { color: var(--amber); text-decoration: underline; }
 .section-link:hover::after { transform: translateX(2px); }
 
-/* Fixed ad stage --------------------------------------------------------- */
+/* Fixed backdrop stage --------------------------------------------------- */
 
 .bg-stage {
   position: fixed;
@@ -420,35 +420,17 @@ h3 {
   pointer-events: none;
   background: #07090C;
 }
-/* YouTube iframe scaled to cover 16:9: one axis always overflows the viewport. */
-.bg-stage iframe {
+.bg-stage video {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  inset: 0;
   display: block;
-  width: max(100vw, 177.78vh);
-  height: max(100vh, 56.25vw);
-  border: 0;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-/* Static fallback poster (YouTube thumbnail hotlink, never copied into the repo). */
-.bg-poster {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  display: none;
-  width: max(100vw, 177.78vh);
-  height: max(100vh, 56.25vw);
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  transform: translate(-50%, -50%);
   pointer-events: none;
 }
-.bg-stage.is-poster .bg-poster { display: block; }
-.bg-stage.is-poster-missing .bg-poster { visibility: hidden; }
-/* Flat scrim first, then vignette and top/bottom gradient: no filter on the full-screen iframe. */
+/* Flat scrim first, then vignette and top/bottom gradient: no filter on the full-screen video. */
 .bg-veil {
   position: absolute;
   inset: 0;
@@ -1556,7 +1538,7 @@ main:focus { outline: none; }
 .not-found .hero-actions { margin-bottom: 0; }
 .page-404 .site-header { position: static; }
 
-/* Stage dock: always-visible background video and audio controls --------- */
+/* Stage dock: always-visible background video control -------------------- */
 
 .stage-dock {
   position: fixed;
@@ -1602,47 +1584,10 @@ main:focus { outline: none; }
   color: var(--bone);
 }
 .dock-icon { width: 13px; height: 13px; fill: currentColor; flex: none; }
-.dock-icon--mute, .dock-icon--pause { display: none; }
-.dock-mute.is-muted .dock-icon--vol { display: none; }
-.dock-mute.is-muted .dock-icon--mute { display: block; }
+.dock-icon--pause { display: none; }
 .dock-pause.is-playing .dock-icon--play { display: none; }
 .dock-pause.is-playing .dock-icon--pause { display: block; }
-/* Mute is always the solid brass control of the dock, even on mobile. */
-.dock-mute {
-  border-color: #E8B25A;
-  background: linear-gradient(180deg, #F0C06B 0%, var(--brass-hi) 24%, var(--brass) 70%, #A8782C 100%);
-  color: #0B0F14;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(0, 0, 0, .22),
-    0 8px 18px -12px rgba(232, 178, 90, .85);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, .2);
-}
-.dock-mute:hover {
-  border-color: #F6D28A;
-  background: linear-gradient(180deg, #F7D590 0%, #F0C070 24%, #D8A548 70%, #B4842E 100%);
-  color: #0B0F14;
-}
-.dock-mute:active { transform: translateY(1px); }
-.dock-mute.is-muted {
-  border-color: #F6D28A;
-  box-shadow: inset 0 0 0 2px rgba(11, 15, 20, .55), inset 0 1px 0 rgba(255, 255, 255, .4),
-    0 8px 18px -12px rgba(232, 178, 90, .85);
-}
-.dock-vol {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  min-height: 44px;
-  padding: 0 .3rem;
-}
-.dock-vol input[type="range"] {
-  width: clamp(64px, 10vw, 104px);
-  height: 44px;
-  margin: 0;
-  background: transparent;
-  accent-color: var(--brass-hi);
-  cursor: pointer;
-}
-/* Fallback mode: poster only, the Play button turns into the primary brass control. */
+/* Paused or poster mode: the Play button turns into the primary brass control. */
 .stage-dock.is-fallback .dock-pause {
   border-color: #E8B25A;
   background: linear-gradient(180deg, #F0C06B 0%, var(--brass-hi) 24%, var(--brass) 70%, #A8782C 100%);
@@ -1998,8 +1943,6 @@ main:focus { outline: none; }
   .quickstart-steps > li { padding-left: .85rem; }
   .stage-dock { gap: .2rem; padding: .25rem; }
   .dock-btn { padding: .35rem .5rem; font-size: .7rem; letter-spacing: .04em; }
-  .dock-vol { padding: 0 .2rem; }
-  .dock-vol input[type="range"] { width: 60px; }
   .gate-enter { padding: .75rem 1.5rem; }
 }
 
