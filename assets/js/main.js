@@ -1,4 +1,4 @@
-/* Q-PROTOKOL - The Brass Gate: copy, proof gauge, videos, gate gear, entry gate, YouTube stage and dock. */
+/* Q-PROTOKOL - The Brass Gate: copy, BS meter, videos, lifecycle flow, gate gear, entry gate, backdrop video and dock. */
 (function () {
   "use strict";
 
@@ -396,31 +396,20 @@
     }
   }
 
-  /* Brass gate: entry overlay, scroll lock, YouTube stage and audio dock. */
+  /* Brass gate: entry overlay, scroll lock, local backdrop video and dock. */
   var brassGate = document.getElementById("brassGate");
   var gateEnter = document.getElementById("gateEnter");
-  var adFrame = document.getElementById("adFrame");
-  var adPoster = document.getElementById("adPoster");
-  var adStage = document.getElementById("bgStage");
+  var adVideo = document.getElementById("adVideo");
   var adDock = document.getElementById("stageDock");
 
-  if (brassGate && gateEnter && adFrame && adStage) {
+  if (brassGate && gateEnter && adVideo) {
     var root = document.documentElement;
-    var YT_VIDEO_ID = "_FtE0S-IyY0";
-    var YT_API_URL = "https://www.youtube.com/iframe_api";
-    var YT_HOST = "https://www.youtube-nocookie.com";
-    var AD_POSTER = "https://i.ytimg.com/vi/" + YT_VIDEO_ID + "/maxresdefault.jpg";
+    var VIDEO_SRC = "assets/img/clockwork-loop.mp4?v=0.1.0";
     var OPEN_MS = 1100;
     var RATTLE_MS = 1000;
     var OPEN_GUARD_MS = 400;
-    var PLAY_TIMEOUT_MS = 3000;
-    var READY_TIMEOUT_MS = 6000;
-    var BUFFER_TIMEOUT_MS = 7000;
     var mainEl = document.getElementById("main");
-    var muteBtn = document.getElementById("adMute");
-    var volEl = document.getElementById("adVolume");
     var pauseBtn = document.getElementById("adPause");
-    var muteText = muteBtn ? muteBtn.querySelector(".dock-text") : null;
     var pauseText = pauseBtn ? pauseBtn.querySelector(".dock-text") : null;
     var lockEls = [document.querySelector(".skip"), document.querySelector(".site-header"), mainEl, document.querySelector(".site-footer"), adDock];
     var startState = window.__brassGate || {};
@@ -431,29 +420,14 @@
     var userPaused = false;
     var autoPaused = false;
     var fallback = false;
-    var muted = false;
-    var volume = 1;
-    var lastVol = 1;
+    var mediaFailed = false;
+    var srcSet = true;
     var openTimer = 0;
     var rattleTimer = 0;
     var guardTimer = 0;
     var shieldTimer = 0;
     var clickGuardUntil = 0;
     var shieldEl = null;
-
-    // YouTube player state: dock labels never rely on aria-pressed.
-    var player = null;
-    var playerMade = false;
-    var playerReady = false;
-    var playerFailed = false;
-    var apiLoading = false;
-    var apiFailed = false;
-    var ytState = -1;
-    var wantPlay = false;
-    var playPending = false;
-    var playStarted = false;
-    var playTimer = 0;
-    var posterLoaded = false;
 
     function jumpTo(y) {
       // Instant scroll: bypass the smooth scroll-behavior used after the gate.
@@ -474,285 +448,61 @@
       });
     }
 
-    function isPlaying() {
-      return !fallback && (playPending || ytState === 1 || ytState === 3);
-    }
-
     function syncDock() {
       // Labels name the next action and always contain the visible text (no aria-pressed toggles).
-      var silent = muted || volume === 0;
-      var playing = isPlaying();
-      if (muteBtn) {
-        muteBtn.setAttribute("aria-label", silent ? "Unmute background audio" : "Mute background audio");
-        muteBtn.classList.toggle("is-muted", silent);
-        if (muteText) muteText.textContent = silent ? "Unmute" : "Mute";
-      }
+      var playing = !adVideo.paused && !adVideo.ended;
       if (pauseBtn) {
         pauseBtn.setAttribute("aria-label", playing ? "Pause background video" : "Play background video");
         pauseBtn.classList.toggle("is-playing", playing);
         if (pauseText) pauseText.textContent = playing ? "Pause" : "Play";
       }
-      if (adDock) adDock.classList.toggle("is-fallback", fallback && !playing);
+      if (adDock) adDock.classList.toggle("is-fallback", (fallback || mediaFailed) && !playing);
     }
 
-    function setPoster(on) {
-      adStage.classList.toggle("is-poster", !!on);
-      if (on && adPoster && !posterLoaded) {
-        posterLoaded = true;
-        adPoster.addEventListener("load", function () { adStage.classList.remove("is-poster-missing"); });
-        adPoster.addEventListener("error", function () { adStage.classList.add("is-poster-missing"); });
-        adPoster.src = AD_POSTER;
-      }
-    }
-
-    function hardenIframe(iframe) {
-      // The background player must never take focus, clicks or screen reader focus.
-      if (!iframe) return;
-      iframe.setAttribute("aria-hidden", "true");
-      iframe.setAttribute("tabindex", "-1");
-      iframe.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
-    }
-
-    function clearPlayTimer() {
-      window.clearTimeout(playTimer);
-      playTimer = 0;
-    }
-
-    function armPlayTimer(ms) {
-      clearPlayTimer();
-      playTimer = window.setTimeout(function () {
-        playTimer = 0;
-        if (!wantPlay || userPaused || autoPaused || fallback) return;
-        if (ytState === 1) return;
-        if (ytState === 3 && playStarted) return;
-        enterFallback();
-      }, ms);
-    }
-
-    function enterFallback() {
-      // Poster plus explicit Play in the dock; no thrown errors and no retry loop.
-      clearPlayTimer();
-      playPending = false;
-      playStarted = false;
-      wantPlay = false;
-      autoPaused = false;
+    function onPlayReject(err) {
+      // Autoplay refused: keep the poster and let the explicit Play control start it.
+      if (err && err.name === "AbortError") return;
       fallback = true;
-      setPoster(true);
       syncDock();
     }
 
-    function applyAudioState() {
-      if (!player || !playerReady) return;
-      try {
-        player.setVolume(Math.round(volume * 100));
-        if (muted || volume === 0) player.mute();
-        else player.unMute();
-      } catch (e) { /* keep dock state */ }
+    function requestPlay() {
+      var attempt = adVideo.play();
+      if (attempt && attempt.catch) attempt.catch(onPlayReject);
     }
 
-    function startPlayerNow() {
-      // Called straight from the ENTER click when ready so unMute/setVolume/playVideo stay in the gesture.
-      if (!player || !playerReady) return false;
-      try {
-        if (muted || volume === 0) player.mute();
-        else player.unMute();
-        player.setVolume(Math.round(volume * 100));
-        player.playVideo();
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function onPlayerReady() {
-      playerReady = true;
-      hardenIframe(document.getElementById("adFrame"));
-      hardenIframe(player && player.getIframe ? player.getIframe() : null);
-      if (!opened && !opening) {
-        // Preloaded behind the gate: wait for the ENTER click.
-        syncDock();
-        return;
-      }
-      if (wantPlay && !userPaused && !fallback && !autoPaused) {
-        if (!startPlayerNow()) {
-          enterFallback();
-          return;
-        }
-        armPlayTimer(PLAY_TIMEOUT_MS);
-      }
-      syncDock();
-    }
-
-    function onYtStateChange(e) {
-      var state = e && typeof e.data === "number" ? e.data : -1;
-      ytState = state;
-      if (state === 1) {
-        if (userPaused || autoPaused) {
-          syncDock();
-          return;
-        }
-        playStarted = true;
-        playPending = false;
-        clearPlayTimer();
-        fallback = false;
-        playerFailed = false;
-        autoPaused = false;
-        wantPlay = true;
-        setPoster(false);
-      } else if (state === 3) {
-        playPending = false;
-        if (fallback || !wantPlay || userPaused || autoPaused) {
-          syncDock();
-          return;
-        }
-        playerFailed = false;
-        // Buffering counts as playing for the dock, but fall back if frames never start.
-        if (playStarted) clearPlayTimer();
-        else armPlayTimer(BUFFER_TIMEOUT_MS);
-      } else if (state === 2 || state === 5 || state === 0) {
-        playPending = false;
-        if (state === 0 && wantPlay && !userPaused && !fallback && !autoPaused) {
-          // Loop guard: restart from zero if loop+playlist did not repeat.
-          try {
-            player.seekTo(0, true);
-            player.playVideo();
-            playPending = true;
-            playStarted = false;
-            armPlayTimer(PLAY_TIMEOUT_MS);
-          } catch (err) {
-            enterFallback();
-          }
-        }
-      }
-      syncDock();
-    }
-
-    function onYtError() {
-      playerFailed = true;
-      if (opened || opening) enterFallback();
-    }
-
-    function onYtAutoplayBlocked() {
-      if (userPaused || autoPaused || !(opened || opening)) return;
-      enterFallback();
-    }
-
-    window.onYouTubeIframeAPIReady = function () {
-      apiLoading = false;
-      if (playerMade && !player) createPlayer();
-    };
-
-    function createPlayer() {
-      if (player) return;
-      if (!window.YT || !window.YT.Player) {
-        apiFailed = true;
-        if (opened || opening) enterFallback();
-        return;
-      }
-      var target = document.getElementById("adFrame");
-      if (!target) {
-        playerMade = false;
-        if (opened || opening) enterFallback();
-        return;
-      }
-      var vars = {
-        controls: 0,
-        disablekb: 1,
-        fs: 0,
-        modestbranding: 1,
-        rel: 0,
-        iv_load_policy: 3,
-        playsinline: 1,
-        loop: 1,
-        playlist: YT_VIDEO_ID,
-        autoplay: 0,
-        mute: 0,
-        cc_load_policy: 0,
-        enablejsapi: 1
-      };
-      if (location.protocol === "http:" || location.protocol === "https:") vars.origin = location.origin;
-      try {
-        player = new window.YT.Player("adFrame", {
-          host: YT_HOST,
-          videoId: YT_VIDEO_ID,
-          playerVars: vars,
-          events: {
-            onReady: onPlayerReady,
-            onStateChange: onYtStateChange,
-            onError: onYtError,
-            onAutoplayBlocked: onYtAutoplayBlocked
-          }
-        });
-        hardenIframe(document.getElementById("adFrame"));
-        hardenIframe(player.getIframe ? player.getIframe() : null);
-      } catch (e) {
-        player = null;
-        playerFailed = true;
-        if (opened || opening) enterFallback();
-      }
-    }
-
-    function ensurePlayer() {
-      if (player || playerMade) return;
-      playerMade = true;
-      if (window.YT && window.YT.Player) {
-        createPlayer();
-        return;
-      }
-      if (apiFailed || apiLoading) return;
-      apiLoading = true;
-      var s = document.createElement("script");
-      s.src = YT_API_URL;
-      s.async = true;
-      s.onerror = function () {
-        apiLoading = false;
-        apiFailed = true;
-        if (opened || opening) enterFallback();
-      };
-      document.head.appendChild(s);
+    function setSource() {
+      if (srcSet && adVideo.getAttribute("src")) return;
+      adVideo.setAttribute("src", VIDEO_SRC);
+      srcSet = true;
     }
 
     function startFromControl() {
-      // Explicit Play from the poster or after an error; retries by rebuilding a destroyed player once.
+      if (mediaFailed) {
+        mediaFailed = false;
+        fallback = false;
+        srcSet = false;
+      }
+      adVideo.muted = true;
+      setSource();
       userPaused = false;
       autoPaused = false;
-      wantPlay = true;
-      playPending = true;
-      playStarted = false;
-      fallback = false;
-      clearPlayTimer();
-      if (playerFailed) {
-        if (player) {
-          try { if (typeof player.destroy === "function") player.destroy(); } catch (e) { /* ignore */ }
-        }
-        var oldFrame = document.getElementById("adFrame");
-        if (oldFrame && oldFrame.tagName === "IFRAME" && oldFrame.parentNode) oldFrame.parentNode.removeChild(oldFrame);
-        player = null;
-        playerReady = false;
-        playerFailed = false;
-        playerMade = false;
-        if (!document.getElementById("adFrame")) {
-          var frame = document.createElement("div");
-          frame.id = "adFrame";
-          adStage.insertBefore(frame, adPoster || null);
-        }
-      }
-      if (apiFailed) {
-        userPaused = true;
-        wantPlay = false;
-        playPending = false;
-        fallback = true;
-        syncDock();
-        return;
-      }
+      requestPlay();
       syncDock();
-      if (player && playerReady) {
-        if (!startPlayerNow()) enterFallback();
-        else armPlayTimer(PLAY_TIMEOUT_MS);
-      } else {
-        ensurePlayer();
-        armPlayTimer(READY_TIMEOUT_MS);
-      }
+    }
+
+    function onMediaError() {
+      if (mediaFailed) return;
+      mediaFailed = true;
+      fallback = true;
+      srcSet = false;
+      userPaused = false;
+      autoPaused = false;
+      try {
+        adVideo.removeAttribute("src");
+        adVideo.load();
+      } catch (e) { /* video stays on the poster */ }
+      syncDock();
     }
 
     function onEnterClick() {
@@ -761,36 +511,19 @@
       window.clearTimeout(rattleTimer);
       brassGate.classList.remove("is-rattled");
       brassGate.classList.add("is-opening");
-      if (!still() && !dataSaver() && !playerFailed && !apiFailed) {
-        // Synchronous user-gesture start: full volume, poster, player methods in the click tick.
-        muted = false;
-        volume = 1;
-        lastVol = 1;
-        if (volEl) volEl.value = "100";
+      if (!still() && !dataSaver() && !mediaFailed) {
+        // Synchronous user-gesture start: muted background loop from zero.
         userPaused = false;
         autoPaused = false;
         fallback = false;
-        wantPlay = true;
-        playPending = true;
-        playStarted = false;
-        clearPlayTimer();
-        setPoster(true);
-        if (player && playerReady) {
-          if (!startPlayerNow()) enterFallback();
-          else armPlayTimer(PLAY_TIMEOUT_MS);
-        } else {
-          ensurePlayer();
-          armPlayTimer(READY_TIMEOUT_MS);
-        }
+        adVideo.muted = true;
+        setSource();
+        requestPlay();
       } else {
-        // Reduced motion, data saver or player failure: poster only until the user asks for Play.
-        userPaused = false;
-        wantPlay = false;
-        playPending = false;
-        playStarted = false;
+        // Reduced motion or data saver: poster only until the user asks for Play.
         fallback = true;
-        clearPlayTimer();
-        setPoster(true);
+        userPaused = false;
+        autoPaused = false;
       }
       syncDock();
       if (still()) finishOpen();
@@ -931,49 +664,17 @@
 
     gateEnter.addEventListener("click", onEnterClick);
     brassGate.addEventListener("click", onGateClick);
-
-    if (muteBtn) {
-      muteBtn.addEventListener("click", function () {
-        if (muted || volume === 0) {
-          if (volume === 0) {
-            volume = lastVol || 1;
-            if (volEl) volEl.value = String(Math.round(volume * 100));
-          }
-          muted = false;
-        } else {
-          muted = true;
-        }
-        applyAudioState();
-        syncDock();
-      });
-    }
-
-    if (volEl) {
-      volEl.addEventListener("input", function () {
-        var v = Number(volEl.value) / 100;
-        if (isNaN(v)) return;
-        v = Math.min(1, Math.max(0, v));
-        volume = v;
-        muted = v === 0;
-        if (v > 0) lastVol = v;
-        applyAudioState();
-        syncDock();
-      });
-    }
+    adVideo.addEventListener("play", function () { fallback = false; mediaFailed = false; syncDock(); });
+    adVideo.addEventListener("playing", function () { fallback = false; mediaFailed = false; syncDock(); });
+    adVideo.addEventListener("pause", syncDock);
+    adVideo.addEventListener("ended", syncDock);
+    adVideo.addEventListener("error", onMediaError);
 
     if (pauseBtn) {
       pauseBtn.addEventListener("click", function () {
-        if (isPlaying()) {
+        if (!adVideo.paused && !adVideo.ended) {
           userPaused = true;
-          wantPlay = false;
-          playPending = false;
-          playStarted = false;
-          autoPaused = false;
-          clearPlayTimer();
-          ytState = 2;
-          if (player && playerReady) {
-            try { player.pauseVideo(); } catch (e) { /* dock already shows Play */ }
-          }
+          adVideo.pause();
           syncDock();
         } else {
           startFromControl();
@@ -984,30 +685,16 @@
     document.addEventListener("visibilitychange", function () {
       if (!opened && !opening) return;
       if (document.hidden) {
-        if (!userPaused && !fallback && isPlaying()) {
+        if (!userPaused && !adVideo.paused) {
           autoPaused = true;
-          playPending = false;
-          playStarted = false;
-          clearPlayTimer();
-          ytState = 2;
-          if (player && playerReady) {
-            try { player.pauseVideo(); } catch (e) { /* resume will retry */ }
-          }
+          adVideo.pause();
           syncDock();
         }
       } else if (autoPaused) {
         autoPaused = false;
-        if (!userPaused && !fallback && wantPlay) {
-          playPending = true;
-          playStarted = false;
-          syncDock();
-          if (player && playerReady) {
-            if (!startPlayerNow()) enterFallback();
-            else armPlayTimer(PLAY_TIMEOUT_MS);
-          } else {
-            ensurePlayer();
-            armPlayTimer(READY_TIMEOUT_MS);
-          }
+        if (!userPaused && !mediaFailed) {
+          adVideo.muted = true;
+          requestPlay();
         }
       }
     });
@@ -1059,8 +746,6 @@
     syncDock();
     refocusEnter();
     refocusEnterSoon();
-    // Load the API and embed the nocookie player behind the gate unless motion/data is reduced.
-    if (!still() && !dataSaver()) ensurePlayer();
   } else {
     initDemoVideos();
   }
