@@ -399,11 +399,11 @@
   /* Brass gate: vault gate video overlay, scroll lock, backdrop video and dock. */
   var brassGate = document.getElementById("brassGate");
   var gateEnter = document.getElementById("gateEnter");
-  var gateVideo = document.getElementById("gateOpenVideo");
+  var gateIntroVideo = document.getElementById("gateOpenVideo");
   var adVideo = document.getElementById("adVideo");
   var adDock = document.getElementById("stageDock");
 
-  if (brassGate && gateEnter && gateVideo && adVideo) {
+  if (brassGate && gateEnter && gateIntroVideo && adVideo) {
     var root = document.documentElement;
     var VIDEO_SRC = "assets/img/clockwork-loop.mp4?v=0.1.0";
     var REVEAL_MS = 1200;
@@ -436,9 +436,9 @@
 
     // Quiet gate (reduced motion or data saver): never play or download the vault video.
     if (gateQuiet) {
-      gateVideo.preload = "none";
-      gateVideo.removeAttribute("src");
-      try { gateVideo.load(); } catch (e) { /* poster only */ }
+      gateIntroVideo.preload = "none";
+      gateIntroVideo.removeAttribute("src");
+      try { gateIntroVideo.load(); } catch (e) { /* poster only */ }
     }
 
     function jumpTo(y) {
@@ -570,7 +570,7 @@
 
     function armGateTimer() {
       window.clearTimeout(gateTimer);
-      var duration = gateVideo.duration;
+      var duration = gateIntroVideo.duration;
       if (!isFinite(duration) || duration <= 0) duration = 8;
       gateTimer = window.setTimeout(function () {
         gateTimer = 0;
@@ -592,13 +592,13 @@
       }
       opening = true;
       brassGate.classList.add("is-running");
-      gateVideo.muted = false;
-      gateVideo.volume = 1;
-      try { gateVideo.currentTime = 0; } catch (e) { /* first frame */ }
+      gateIntroVideo.muted = false;
+      gateIntroVideo.volume = 1;
+      try { gateIntroVideo.currentTime = 0; } catch (e) { /* first frame */ }
       armGateTimer();
       var attempt = null;
       try {
-        attempt = gateVideo.play();
+        attempt = gateIntroVideo.play();
       } catch (e) {
         onGatePlayReject();
         return;
@@ -653,7 +653,7 @@
       window.removeEventListener("touchmove", rattle);
       document.removeEventListener("visibilitychange", onVisibility);
       brassGate.classList.remove("is-running", "is-revealing", "is-rattled");
-      try { gateVideo.pause(); } catch (e) { /* gate is done */ }
+      try { gateIntroVideo.pause(); } catch (e) { /* gate is done */ }
       brassGate.hidden = true;
       setLock(false);
       if (document.body) document.body.scrollTop = 0;
@@ -763,8 +763,8 @@
 
     gateEnter.addEventListener("click", onEnterClick);
     brassGate.addEventListener("click", onGateClick);
-    gateVideo.addEventListener("ended", beginReveal);
-    gateVideo.addEventListener("error", onGateError);
+    gateIntroVideo.addEventListener("ended", beginReveal);
+    gateIntroVideo.addEventListener("error", onGateError);
     adVideo.addEventListener("play", function () { fallback = false; mediaFailed = false; syncDock(); });
     adVideo.addEventListener("playing", function () { fallback = false; mediaFailed = false; syncDock(); });
     adVideo.addEventListener("pause", syncDock);
@@ -806,7 +806,7 @@
         window.removeEventListener("touchmove", rattle);
         document.removeEventListener("visibilitychange", onVisibility);
         brassGate.classList.remove("is-running", "is-revealing", "is-rattled");
-        try { gateVideo.pause(); } catch (err) { /* gate is done */ }
+        try { gateIntroVideo.pause(); } catch (err) { /* gate is done */ }
         brassGate.hidden = true;
         setLock(false);
         initDemoVideos();
