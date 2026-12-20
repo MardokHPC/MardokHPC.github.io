@@ -1,4 +1,4 @@
-/* Q-PROTOKOL - The Brass Gate: copy, BS meter, videos, lifecycle flow, gate gear, entry gate, backdrop video and dock. */
+/* Q-PROTOKOL - The Brass Gate: copy, BS meter, videos, lifecycle flow, gate gear, vault gate video, backdrop video and dock. */
 (function () {
   "use strict";
 
@@ -396,16 +396,17 @@
     }
   }
 
-  /* Brass gate: entry overlay, scroll lock, local backdrop video and dock. */
+  /* Brass gate: vault gate video overlay, scroll lock, backdrop video and dock. */
   var brassGate = document.getElementById("brassGate");
   var gateEnter = document.getElementById("gateEnter");
+  var gateVideo = document.getElementById("gateOpenVideo");
   var adVideo = document.getElementById("adVideo");
   var adDock = document.getElementById("stageDock");
 
-  if (brassGate && gateEnter && adVideo) {
+  if (brassGate && gateEnter && gateVideo && adVideo) {
     var root = document.documentElement;
     var VIDEO_SRC = "assets/img/clockwork-loop.mp4?v=0.1.0";
-    var OPEN_MS = 1100;
+    var REVEAL_MS = 1200;
     var RATTLE_MS = 1000;
     var OPEN_GUARD_MS = 400;
     var mainEl = document.getElementById("main");
@@ -417,17 +418,28 @@
 
     var opened = false;
     var opening = false;
+    var revealing = false;
     var userPaused = false;
     var autoPaused = false;
     var fallback = false;
     var mediaFailed = false;
     var srcSet = true;
-    var openTimer = 0;
+    var gateFailed = false;
+    var gateQuiet = still() || dataSaver();
     var rattleTimer = 0;
     var guardTimer = 0;
     var shieldTimer = 0;
+    var gateTimer = 0;
+    var revealTimer = 0;
     var clickGuardUntil = 0;
     var shieldEl = null;
+
+    // Quiet gate (reduced motion or data saver): never play or download the vault video.
+    if (gateQuiet) {
+      gateVideo.preload = "none";
+      gateVideo.removeAttribute("src");
+      try { gateVideo.load(); } catch (e) { /* poster only */ }
+    }
 
     function jumpTo(y) {
       // Instant scroll: bypass the smooth scroll-behavior used after the gate.
@@ -477,6 +489,21 @@
       srcSet = true;
     }
 
+    function startBackdrop() {
+      // The muted clockwork loop starts only once the vault gate reveals the page.
+      userPaused = false;
+      autoPaused = false;
+      if (mediaFailed) {
+        mediaFailed = false;
+        srcSet = false;
+      }
+      fallback = false;
+      adVideo.muted = true;
+      setSource();
+      requestPlay();
+      syncDock();
+    }
+
     function startFromControl() {
       if (mediaFailed) {
         mediaFailed = false;
@@ -505,33 +532,82 @@
       syncDock();
     }
 
+    function beginReveal() {
+      // Vault video finished: fade the black gate overlay out while the page appears.
+      if (opened || revealing) return;
+      revealing = true;
+      window.clearTimeout(gateTimer);
+      gateTimer = 0;
+      startBackdrop();
+      brassGate.classList.add("is-revealing");
+      revealTimer = window.setTimeout(finishGate, REVEAL_MS);
+    }
+
+    function revealNow(withBackdrop) {
+      // Error, refused play or quiet gate: reveal immediately with no blocking fade.
+      if (opened || revealing) return;
+      revealing = true;
+      window.clearTimeout(gateTimer);
+      gateTimer = 0;
+      if (withBackdrop) {
+        startBackdrop();
+      } else {
+        fallback = true;
+        syncDock();
+      }
+      finishGate();
+    }
+
+    function onGateError() {
+      gateFailed = true;
+      if (opening && !opened && !revealing) revealNow(true);
+    }
+
+    function onGatePlayReject() {
+      gateFailed = true;
+      if (opening && !opened && !revealing) revealNow(true);
+    }
+
+    function armGateTimer() {
+      window.clearTimeout(gateTimer);
+      var duration = gateVideo.duration;
+      if (!isFinite(duration) || duration <= 0) duration = 8;
+      gateTimer = window.setTimeout(function () {
+        gateTimer = 0;
+        if (opening && !opened && !revealing) beginReveal();
+      }, Math.round(duration * 1000) + 400);
+    }
+
     function onEnterClick() {
       if (opening || opened) return;
-      opening = true;
       window.clearTimeout(rattleTimer);
       brassGate.classList.remove("is-rattled");
-      brassGate.classList.add("is-opening");
-      if (!still() && !dataSaver() && !mediaFailed) {
-        // Synchronous user-gesture start: muted background loop from zero.
-        userPaused = false;
-        autoPaused = false;
-        fallback = false;
-        adVideo.muted = true;
-        setSource();
-        requestPlay();
-      } else {
-        // Reduced motion or data saver: poster only until the user asks for Play.
-        fallback = true;
-        userPaused = false;
-        autoPaused = false;
+      if (gateQuiet) {
+        revealNow(false);
+        return;
       }
-      syncDock();
-      if (still()) finishOpen();
-      else openTimer = window.setTimeout(finishOpen, OPEN_MS);
+      if (gateFailed) {
+        revealNow(true);
+        return;
+      }
+      opening = true;
+      brassGate.classList.add("is-running");
+      gateVideo.muted = false;
+      gateVideo.volume = 1;
+      try { gateVideo.currentTime = 0; } catch (e) { /* first frame */ }
+      armGateTimer();
+      var attempt = null;
+      try {
+        attempt = gateVideo.play();
+      } catch (e) {
+        onGatePlayReject();
+        return;
+      }
+      if (attempt && attempt.catch) attempt.catch(onGatePlayReject);
     }
 
     function armClickGuard() {
-      // Swallow the second click/tap of a double click: with reduced motion the gate is gone in an instant.
+      // Swallow the second click/tap of a double click after the gate is gone.
       clickGuardUntil = Date.now() + OPEN_GUARD_MS;
       if (shieldEl) {
         shieldEl.classList.add("is-on");
@@ -560,18 +636,24 @@
       window.setTimeout(refocusEnter, 0);
     }
 
-    function finishOpen() {
+    function finishGate() {
       if (opened) return;
-      window.clearTimeout(openTimer);
+      window.clearTimeout(gateTimer);
+      window.clearTimeout(revealTimer);
+      gateTimer = 0;
+      revealTimer = 0;
       opened = true;
       opening = false;
+      revealing = false;
       document.removeEventListener("keydown", onKeydown, true);
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("scroll", pinTop, true);
       window.removeEventListener("load", onWindowLoad);
       window.removeEventListener("wheel", rattle);
       window.removeEventListener("touchmove", rattle);
-      brassGate.classList.remove("is-opening", "is-rattled");
+      document.removeEventListener("visibilitychange", onVisibility);
+      brassGate.classList.remove("is-running", "is-revealing", "is-rattled");
+      try { gateVideo.pause(); } catch (e) { /* gate is done */ }
       brassGate.hidden = true;
       setLock(false);
       if (document.body) document.body.scrollTop = 0;
@@ -662,8 +744,27 @@
       };
     }
 
+    function onVisibility() {
+      if (!opened) return;
+      if (document.hidden) {
+        if (!userPaused && !adVideo.paused) {
+          autoPaused = true;
+          adVideo.pause();
+          syncDock();
+        }
+      } else if (autoPaused) {
+        autoPaused = false;
+        if (!userPaused && !mediaFailed) {
+          adVideo.muted = true;
+          requestPlay();
+        }
+      }
+    }
+
     gateEnter.addEventListener("click", onEnterClick);
     brassGate.addEventListener("click", onGateClick);
+    gateVideo.addEventListener("ended", beginReveal);
+    gateVideo.addEventListener("error", onGateError);
     adVideo.addEventListener("play", function () { fallback = false; mediaFailed = false; syncDock(); });
     adVideo.addEventListener("playing", function () { fallback = false; mediaFailed = false; syncDock(); });
     adVideo.addEventListener("pause", syncDock);
@@ -682,22 +783,7 @@
       });
     }
 
-    document.addEventListener("visibilitychange", function () {
-      if (!opened && !opening) return;
-      if (document.hidden) {
-        if (!userPaused && !adVideo.paused) {
-          autoPaused = true;
-          adVideo.pause();
-          syncDock();
-        }
-      } else if (autoPaused) {
-        autoPaused = false;
-        if (!userPaused && !mediaFailed) {
-          adVideo.muted = true;
-          requestPlay();
-        }
-      }
-    });
+    document.addEventListener("visibilitychange", onVisibility);
 
     window.addEventListener("wheel", rattle, { passive: true });
     window.addEventListener("touchmove", rattle, { passive: true });
@@ -709,14 +795,18 @@
       if (st.opened && !opened) {
         opened = true;
         opening = false;
-        window.clearTimeout(openTimer);
+        revealing = false;
+        window.clearTimeout(gateTimer);
+        window.clearTimeout(revealTimer);
         document.removeEventListener("keydown", onKeydown, true);
         document.removeEventListener("focusin", onFocusIn);
         document.removeEventListener("scroll", pinTop, true);
         window.removeEventListener("load", onWindowLoad);
         window.removeEventListener("wheel", rattle);
         window.removeEventListener("touchmove", rattle);
-        brassGate.classList.remove("is-opening", "is-rattled");
+        document.removeEventListener("visibilitychange", onVisibility);
+        brassGate.classList.remove("is-running", "is-revealing", "is-rattled");
+        try { gateVideo.pause(); } catch (err) { /* gate is done */ }
         brassGate.hidden = true;
         setLock(false);
         initDemoVideos();
