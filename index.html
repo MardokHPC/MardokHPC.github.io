@@ -421,11 +421,6 @@
         </figure>
 
         <div class="gate-side">
-          <p class="gate-note">A chained pre-commit hook runs <code>qp check --staged</code> before the commit. If a check fails, the commit is blocked.</p>
-          <aside class="callout" aria-label="The --no-verify option">
-            <p class="callout-label">The escape hatch</p>
-            <p><code>git commit --no-verify</code> is always on the table. It is a local choice: I put a gun in your hand, you pull the trigger. If you bypass the hook, it's your mess and nobody logs it.</p>
-          </aside>
           <div class="gate-gauge">
             <p class="gate-gauge-title">BS METER</p>
             <div class="manometer is-gate" id="proofGauge" role="img" aria-label="BS meter: gate locked">
@@ -465,6 +460,11 @@
               <span class="manometer-note" id="gaugeNote">gate locked</span>
             </div>
           </div>
+          <p class="gate-note">A chained pre-commit hook runs <code>qp check --staged</code> before the commit. If a check fails, the commit is blocked.</p>
+          <aside class="callout" aria-label="The --no-verify option">
+            <p class="callout-label">The escape hatch</p>
+            <p><code>git commit --no-verify</code> is always on the table. It is a local choice: I put a gun in your hand, you pull the trigger. If you bypass the hook, it's your mess and nobody logs it.</p>
+          </aside>
           <p><a class="section-link" href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/docs/commands.md">Read the commands reference</a></p>
         </div>
       </div>
