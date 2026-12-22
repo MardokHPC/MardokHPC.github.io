@@ -440,8 +440,6 @@
           <h3>QDev</h3>
           <p class="door-role">General software</p>
           <dl class="door-facts">
-            <div><dt>Core</dt><dd>QBoy</dd></div>
-            <div><dt>Contract author</dt><dd>MrNavigator</dd></div>
             <div><dt>Contract file</dt><dd><code>QDEVhandoff.md</code></dd></div>
           </dl>
           <a class="door-link" href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/QDev/README.md" aria-label="Read the QDev README on GitHub">QDev README <span aria-hidden="true">↗</span></a>
@@ -450,8 +448,6 @@
           <h3>QHPC</h3>
           <p class="door-role">GPU / HPC software</p>
           <dl class="door-facts">
-            <div><dt>Core</dt><dd>QMan</dd></div>
-            <div><dt>Contract author</dt><dd>MrContract</dd></div>
             <div><dt>Contract file</dt><dd><code>QHPChandoff.md</code></dd></div>
           </dl>
           <a class="door-link" href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/QHPC/README.md" aria-label="Read the QHPC README on GitHub">QHPC README <span aria-hidden="true">↗</span></a>
@@ -460,8 +456,6 @@
           <h3>QMath</h3>
           <p class="door-role">Mathematical and theoretical research</p>
           <dl class="door-facts">
-            <div><dt>Core</dt><dd>Qdinger</dd></div>
-            <div><dt>Contract author</dt><dd>OpenAimer</dd></div>
             <div><dt>Contract file</dt><dd><code>QMATHhandoff.md</code></dd></div>
           </dl>
           <a class="door-link" href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/QMath/README.md" aria-label="Read the QMath README on GitHub">QMath README <span aria-hidden="true">↗</span></a>
@@ -477,7 +471,7 @@
         <h2 id="extensions-title">Extensions after the core</h2>
         <p class="section-lead">Extensions install only after a core exists, on request with <code>qp add qdebug|qmeasure|qbench [--dry-run]</code>.</p>
       </header>
-      <p class="section-note">Compatibility is enforced by <code>qp</code>: QMeasure is refused on QMath because Qdinger validates its own <code>QSTATE.md</code> rows. Every installed extension check runs in <code>qp check</code>.</p>
+      <p class="section-note">Compatibility is enforced by <code>qp</code>: QMeasure is refused on QMath because QMath validates its own <code>QSTATE.md</code> rows. Every installed extension check runs in <code>qp check</code>.</p>
       <div class="table-scroll" role="region" aria-label="Extensions after the core" tabindex="0">
         <table class="extensions-table reg">
           <caption class="sr-only">Extensions, roles, local files and compatible cores</caption>
@@ -647,7 +641,7 @@ qp verify</code></pre>
         </li>
         <li>
           <h3>QMeasure does not touch QMath.</h3>
-          <p>Qdinger already polices its own <code>QSTATE.md</code> rows; no redundant middlemen.</p>
+          <p>QMath already polices its own <code>QSTATE.md</code> rows; no redundant middlemen.</p>
         </li>
       </ul>
     </div>
