@@ -252,7 +252,8 @@
     var edges = flow.querySelectorAll("[data-edge]");
     var steps = [
       { node: "init", edge: "e-init-verify", ms: 750 },
-      { node: "verify", edge: "e-verify-check", ms: 750 },
+      { node: "verify", edge: "e-verify-prove", ms: 750 },
+      { node: "prove", edge: "e-prove-check", ms: 800 },
       { node: "check", edge: "", ms: 800 },
       { node: "violation", edge: "e-check-violation", ms: 1000 },
       { node: "blocked", edge: "e-violation-blocked", ms: 1100 },
@@ -405,7 +406,7 @@
 
   if (brassGate && gateEnter && gateIntroVideo && adVideo) {
     var root = document.documentElement;
-    var VIDEO_SRC = "assets/img/clockwork-loop.mp4?v=0.1.0";
+    var VIDEO_SRC = "assets/img/clockwork-loop.mp4?v=0.2.0";
     var REVEAL_MS = 1200;
     var RATTLE_MS = 1000;
     var OPEN_GUARD_MS = 400;

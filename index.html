@@ -19,25 +19,25 @@
 <meta property="og:title" content="Q-PROTOKOL | Your agent is a smooth-talking corpo liar.">
 <meta property="og:description" content="Your agent is a smooth-talking corpo liar. Arm your Git to shoot down the BS. No proof, no commit.">
 <meta property="og:url" content="https://mardokhpc.github.io/">
-<meta property="og:image" content="https://mardokhpc.github.io/assets/img/social-preview.png?v=0.1.0">
+<meta property="og:image" content="https://mardokhpc.github.io/assets/img/social-preview.png?v=0.2.0">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Q-PROTOKOL title card: Your agent is a smooth-talking corpo liar. Arm your Git to shoot down the BS. No proof, no commit. Family cards for QDev, QHPC and QMath.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Q-PROTOKOL | Your agent is a smooth-talking corpo liar.">
 <meta name="twitter:description" content="Your agent is a smooth-talking corpo liar. Arm your Git to shoot down the BS. No proof, no commit.">
-<meta name="twitter:image" content="https://mardokhpc.github.io/assets/img/social-preview.png?v=0.1.0">
+<meta name="twitter:image" content="https://mardokhpc.github.io/assets/img/social-preview.png?v=0.2.0">
 <meta name="twitter:image:alt" content="Q-PROTOKOL title card: Your agent is a smooth-talking corpo liar. Arm your Git to shoot down the BS. No proof, no commit. Family cards for QDev, QHPC and QMath.">
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=0.1.0">
-<link rel="preload" href="assets/fonts/bodoni-moda-700-latin.woff2?v=0.1.0" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=0.1.0">
-<script src="assets/js/main.js?v=0.1.0" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=0.2.0">
+<link rel="preload" href="assets/fonts/bodoni-moda-700-latin.woff2?v=0.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css?v=0.2.0">
+<script src="assets/js/main.js?v=0.2.0" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": ["SoftwareApplication", "SoftwareSourceCode"],
   "name": "Q-PROTOKOL",
-  "softwareVersion": "0.1.0",
+  "softwareVersion": "0.2.0",
   "description": "A local work protocol for coding agents: a written contract before code, a commit gate at commit time, and a private layer that never enters Git.",
   "url": "https://mardokhpc.github.io/",
   "codeRepository": "https://github.com/MardokHPC/Q-PROTOKOL",
@@ -55,12 +55,12 @@
 </head>
 <body>
 <div class="bg-stage" id="bgStage" aria-hidden="true">
-  <video id="adVideo" muted loop playsinline preload="none" poster="assets/img/clockwork-poster.jpg?v=0.1.0" src="assets/img/clockwork-loop.mp4?v=0.1.0" aria-hidden="true" tabindex="-1"></video>
+  <video id="adVideo" muted loop playsinline preload="none" poster="assets/img/clockwork-poster.jpg?v=0.2.0" src="assets/img/clockwork-loop.mp4?v=0.2.0" aria-hidden="true" tabindex="-1"></video>
   <span class="bg-veil"></span>
 </div>
 
 <div class="brass-gate" id="brassGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <video class="gate-video" id="gateOpenVideo" playsinline preload="auto" poster="assets/img/vault-gate-poster.jpg?v=0.1.0" src="assets/img/vault-gate.mp4?v=0.1.0" aria-hidden="true" tabindex="-1"></video>
+  <video class="gate-video" id="gateOpenVideo" playsinline preload="auto" poster="assets/img/vault-gate-poster.jpg?v=0.2.0" src="assets/img/vault-gate.mp4?v=0.2.0" aria-hidden="true" tabindex="-1"></video>
   <div class="gate-plate">
     <p class="gate-kicker">Q-PROTOKOL / THE BRASS GATE</p>
     <h2 class="gate-title" id="gateTitle">NO PROOF NO COMMIT</h2>
@@ -111,9 +111,9 @@
         <figure class="port">
           <div class="port-frame">
             <div class="port-plate">
-              <video id="heroVideo" data-viz muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg?v=0.1.0" width="960" height="480" aria-label="Terminal recording of qp init, qp verify and git status in a temporary repository, showing the Q-prefixed protocol files staying out of Git.">
-                <source src="assets/img/hero.webm?v=0.1.0" type="video/webm">
-                <source src="assets/img/hero.mp4?v=0.1.0" type="video/mp4">
+              <video id="heroVideo" data-viz muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg?v=0.2.0" width="960" height="480" aria-label="Terminal recording of qp init, qp verify and git status in a temporary repository, showing the Q-prefixed protocol files staying out of Git.">
+                <source src="assets/img/hero.webm?v=0.2.0" type="video/webm">
+                <source src="assets/img/hero.mp4?v=0.2.0" type="video/mp4">
               </video>
               <span class="port-glare" aria-hidden="true"></span>
             </div>
@@ -141,7 +141,7 @@
     </div>
     <div class="wrap">
       <figure class="lifecycle" id="lifecycleFlow">
-        <figcaption class="sr-only">Lifecycle flow: qp init (qdev, qhpc or qmath), then qp verify, then qp check --staged. A failed check is a violation that leads to commit blocked; fixing the staged state returns to qp check --staged. When the check passes (ok), the pre-commit hook runs git commit, then the flow moves to next change or handoff and loops to the next check.</figcaption>
+        <figcaption class="sr-only">Lifecycle flow: qp init (qdev, qhpc or qmath), then qp verify, then qp prove, which runs the criteria declared in the qp-criteria block and records a proof for the current index tree, then qp check --staged. A failed check is a violation that leads to commit blocked; fixing the staged state returns to qp check --staged. When the check passes (ok), the pre-commit hook runs git commit, then the flow moves to next change or handoff and loops to the next check.</figcaption>
         <div class="lifecycle-head">
           <span class="lifecycle-label" aria-hidden="true">Lifecycle flow</span>
           <button class="viz-toggle flow-toggle" id="flowToggle" type="button" data-flow-toggle aria-label="Play lifecycle flow">
@@ -159,60 +159,67 @@
               <marker id="flow-arrow-fail" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .8 7.5 4 0 7.2Z" fill="#FF5A4E"/></marker>
             </defs>
           </svg>
-          <svg class="flow-svg flow-svg--desktop" viewBox="0 0 1160 134" aria-hidden="true" focusable="false">
+          <svg class="flow-svg flow-svg--desktop" viewBox="0 0 1232 134" aria-hidden="true" focusable="false">
             <g class="flow-edges">
-              <g class="flow-edge flow-edge--ok" data-edge="e-init-verify"><path class="flow-line" d="M192 41H230"/></g>
-              <g class="flow-edge flow-edge--ok" data-edge="e-verify-check"><path class="flow-line" d="M358 41H402"/></g>
-              <g class="flow-edge flow-edge--ok" data-edge="e-check-ok"><path class="flow-line" d="M570 36H642"/><text class="flow-edge-label" x="606" y="30" text-anchor="middle">ok</text></g>
-              <g class="flow-edge flow-edge--ok" data-edge="e-commit-handoff"><path class="flow-line" d="M840 41H886"/></g>
-              <g class="flow-edge flow-edge--ok" data-edge="e-loop"><path class="flow-line" d="M1011 22V12Q1011 6 1005 6H492Q486 6 486 12V22"/><text class="flow-edge-label" x="760" y="18" text-anchor="middle">loop to next change</text></g>
-              <g class="flow-edge flow-edge--fail" data-edge="e-check-violation"><path class="flow-line" d="M486 60V90"/><text class="flow-edge-label" x="494" y="82">violation</text></g>
-              <g class="flow-edge flow-edge--fail" data-edge="e-violation-blocked"><path class="flow-line" d="M566 109H622"/></g>
-              <g class="flow-edge flow-edge--retry" data-edge="e-blocked-check"><path class="flow-line" d="M710 90V74Q710 68 704 68H590Q584 68 584 62V58Q584 52 578 52H570"/><text class="flow-edge-label" x="628" y="84">fix / retry</text></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-init-verify"><path class="flow-line" d="M188 41H222"/></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-verify-prove"><path class="flow-line" d="M344 41H378"/></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-prove-check"><path class="flow-line" d="M532 41H566"/></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-check-ok"><path class="flow-line" d="M734 41H782"/><text class="flow-edge-label" x="758" y="32" text-anchor="middle">ok</text></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-commit-handoff"><path class="flow-line" d="M972 41H1006"/></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-loop"><path class="flow-line" d="M1112 22V12Q1112 6 1106 6H656Q650 6 650 12V22"/><text class="flow-edge-label" x="878" y="18" text-anchor="middle">loop to next change</text></g>
+              <g class="flow-edge flow-edge--fail" data-edge="e-check-violation"><path class="flow-line" d="M650 60V90"/><text class="flow-edge-label" x="658" y="82">violation</text></g>
+              <g class="flow-edge flow-edge--fail" data-edge="e-violation-blocked"><path class="flow-line" d="M730 109H786"/></g>
+              <g class="flow-edge flow-edge--retry" data-edge="e-blocked-check"><path class="flow-line" d="M874 90V74Q874 68 868 68H752Q746 68 746 62V58Q746 52 740 52H734"/><text class="flow-edge-label" x="766" y="84">fix / retry</text></g>
             </g>
             <g class="flow-nodes">
               <g class="flow-node flow-node--ok" data-node="init">
-                <rect x="6" y="22" width="186" height="38" rx="6"/>
-                <text class="flow-node-main" x="99" y="37" text-anchor="middle">qp init</text>
-                <text class="flow-node-sub" x="99" y="53" text-anchor="middle">(qdev | qhpc | qmath)</text>
+                <rect x="6" y="22" width="182" height="38" rx="6"/>
+                <text class="flow-node-main" x="97" y="37" text-anchor="middle">qp init</text>
+                <text class="flow-node-sub" x="97" y="53" text-anchor="middle">(qdev | qhpc | qmath)</text>
               </g>
               <g class="flow-node flow-node--ok" data-node="verify">
-                <rect x="230" y="22" width="128" height="38" rx="6"/>
-                <text class="flow-node-main" x="294" y="45" text-anchor="middle">qp verify</text>
+                <rect x="222" y="22" width="122" height="38" rx="6"/>
+                <text class="flow-node-main" x="283" y="45" text-anchor="middle">qp verify</text>
+              </g>
+              <g class="flow-node flow-node--ok" data-node="prove">
+                <rect x="378" y="22" width="154" height="38" rx="6"/>
+                <text class="flow-node-main" x="455" y="37" text-anchor="middle">qp prove</text>
+                <text class="flow-node-sub" x="455" y="53" text-anchor="middle">criteria + scope</text>
               </g>
               <g class="flow-node flow-node--ok" data-node="check">
-                <rect x="402" y="22" width="168" height="38" rx="6"/>
-                <text class="flow-node-main" x="486" y="45" text-anchor="middle">qp check --staged</text>
+                <rect x="566" y="22" width="168" height="38" rx="6"/>
+                <text class="flow-node-main" x="650" y="45" text-anchor="middle">qp check --staged</text>
               </g>
               <g class="flow-node flow-node--ok" data-node="commit">
-                <rect x="642" y="22" width="198" height="38" rx="6"/>
-                <text class="flow-node-main" x="741" y="37" text-anchor="middle">git commit</text>
-                <text class="flow-node-sub" x="741" y="53" text-anchor="middle">(pre-commit hook)</text>
+                <rect x="782" y="22" width="190" height="38" rx="6"/>
+                <text class="flow-node-main" x="877" y="37" text-anchor="middle">git commit</text>
+                <text class="flow-node-sub" x="877" y="53" text-anchor="middle">(pre-commit hook)</text>
               </g>
               <g class="flow-node flow-node--ok" data-node="handoff">
-                <rect x="886" y="22" width="250" height="38" rx="6"/>
-                <text class="flow-node-main" x="1011" y="45" text-anchor="middle">next change / handoff</text>
+                <rect x="1006" y="22" width="212" height="38" rx="6"/>
+                <text class="flow-node-main" x="1112" y="45" text-anchor="middle">next change / handoff</text>
               </g>
               <g class="flow-node flow-node--fail" data-node="violation">
-                <rect x="406" y="90" width="160" height="38" rx="6"/>
-                <text class="flow-node-main" x="486" y="113" text-anchor="middle">violation</text>
+                <rect x="570" y="90" width="160" height="38" rx="6"/>
+                <text class="flow-node-main" x="650" y="113" text-anchor="middle">violation</text>
               </g>
               <g class="flow-node flow-node--fail" data-node="blocked">
-                <rect x="622" y="90" width="176" height="38" rx="6"/>
-                <text class="flow-node-main" x="710" y="113" text-anchor="middle">commit blocked</text>
+                <rect x="786" y="90" width="176" height="38" rx="6"/>
+                <text class="flow-node-main" x="874" y="113" text-anchor="middle">commit blocked</text>
               </g>
             </g>
           </svg>
-          <svg class="flow-svg flow-svg--compact" viewBox="0 0 340 332" aria-hidden="true" focusable="false">
+          <svg class="flow-svg flow-svg--compact" viewBox="0 0 340 394" aria-hidden="true" focusable="false">
             <g class="flow-edges">
               <g class="flow-edge flow-edge--ok" data-edge="e-init-verify"><path class="flow-line" d="M170 52V66"/></g>
-              <g class="flow-edge flow-edge--ok" data-edge="e-verify-check"><path class="flow-line" d="M170 100V116"/></g>
-              <g class="flow-edge flow-edge--fail" data-edge="e-check-violation"><path class="flow-line" d="M120 152V166Q120 172 114 172H94Q88 172 88 178V186"/><text class="flow-edge-label" x="128" y="170">violation</text></g>
-              <g class="flow-edge flow-edge--ok" data-edge="e-check-ok"><path class="flow-line" d="M220 152V166Q220 172 226 172H246Q252 172 252 178V182"/><text class="flow-edge-label" x="258" y="170">ok</text></g>
-              <g class="flow-edge flow-edge--fail" data-edge="e-violation-blocked"><path class="flow-line" d="M88 224V246"/></g>
-              <g class="flow-edge flow-edge--retry" data-edge="e-blocked-check"><path class="flow-line" d="M88 286V316Q88 322 82 322H12Q6 322 6 316V141Q6 134 12 134H24"/><text class="flow-edge-label" x="100" y="315">fix / retry</text></g>
-              <g class="flow-edge flow-edge--ok" data-edge="e-commit-handoff"><path class="flow-line" d="M252 230V250"/></g>
-              <g class="flow-edge flow-edge--ok" data-edge="e-loop"><path class="flow-line" d="M328 274H331Q334 274 334 271V141Q334 134 328 134H316"/><text class="flow-edge-label" x="322" y="177" text-anchor="end">loop</text></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-verify-prove"><path class="flow-line" d="M170 100V116"/></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-prove-check"><path class="flow-line" d="M170 162V178"/></g>
+              <g class="flow-edge flow-edge--fail" data-edge="e-check-violation"><path class="flow-line" d="M120 214V228Q120 234 114 234H94Q88 234 88 240V248"/><text class="flow-edge-label" x="128" y="232">violation</text></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-check-ok"><path class="flow-line" d="M220 214V228Q220 234 226 234H246Q252 234 252 240V244"/><text class="flow-edge-label" x="258" y="232">ok</text></g>
+              <g class="flow-edge flow-edge--fail" data-edge="e-violation-blocked"><path class="flow-line" d="M88 286V308"/></g>
+              <g class="flow-edge flow-edge--retry" data-edge="e-blocked-check"><path class="flow-line" d="M88 348V378Q88 384 82 384H12Q6 384 6 378V203Q6 196 12 196H24"/><text class="flow-edge-label" x="100" y="377">fix / retry</text></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-commit-handoff"><path class="flow-line" d="M252 292V312"/></g>
+              <g class="flow-edge flow-edge--ok" data-edge="e-loop"><path class="flow-line" d="M328 336H331Q334 336 334 333V203Q334 196 328 196H316"/><text class="flow-edge-label" x="322" y="232" text-anchor="end">loop</text></g>
             </g>
             <g class="flow-nodes">
               <g class="flow-node flow-node--ok" data-node="init">
@@ -224,27 +231,32 @@
                 <rect x="24" y="66" width="292" height="34" rx="6"/>
                 <text class="flow-node-main" x="170" y="87" text-anchor="middle">qp verify</text>
               </g>
+              <g class="flow-node flow-node--ok" data-node="prove">
+                <rect x="24" y="116" width="292" height="46" rx="6"/>
+                <text class="flow-node-main" x="170" y="136" text-anchor="middle">qp prove</text>
+                <text class="flow-node-sub" x="170" y="153" text-anchor="middle">criteria + scope</text>
+              </g>
               <g class="flow-node flow-node--ok" data-node="check">
-                <rect x="24" y="116" width="292" height="36" rx="6"/>
-                <text class="flow-node-main" x="170" y="138" text-anchor="middle">qp check --staged</text>
+                <rect x="24" y="178" width="292" height="36" rx="6"/>
+                <text class="flow-node-main" x="170" y="200" text-anchor="middle">qp check --staged</text>
               </g>
               <g class="flow-node flow-node--fail" data-node="violation">
-                <rect x="12" y="186" width="152" height="38" rx="6"/>
-                <text class="flow-node-main" x="88" y="209" text-anchor="middle">violation</text>
+                <rect x="12" y="248" width="152" height="38" rx="6"/>
+                <text class="flow-node-main" x="88" y="271" text-anchor="middle">violation</text>
               </g>
               <g class="flow-node flow-node--fail" data-node="blocked">
-                <rect x="12" y="246" width="152" height="40" rx="6"/>
-                <text class="flow-node-main" x="88" y="270" text-anchor="middle">commit blocked</text>
+                <rect x="12" y="308" width="152" height="40" rx="6"/>
+                <text class="flow-node-main" x="88" y="332" text-anchor="middle">commit blocked</text>
               </g>
               <g class="flow-node flow-node--ok" data-node="commit">
-                <rect x="176" y="182" width="152" height="48" rx="6"/>
-                <text class="flow-node-main" x="252" y="203" text-anchor="middle">git commit</text>
-                <text class="flow-node-sub" x="252" y="220" text-anchor="middle">(pre-commit hook)</text>
+                <rect x="176" y="244" width="152" height="48" rx="6"/>
+                <text class="flow-node-main" x="252" y="265" text-anchor="middle">git commit</text>
+                <text class="flow-node-sub" x="252" y="282" text-anchor="middle">(pre-commit hook)</text>
               </g>
               <g class="flow-node flow-node--ok" data-node="handoff">
-                <rect x="176" y="250" width="152" height="48" rx="6"/>
-                <text class="flow-node-main" x="252" y="270" text-anchor="middle">next change /</text>
-                <text class="flow-node-sub" x="252" y="287" text-anchor="middle">handoff</text>
+                <rect x="176" y="312" width="152" height="48" rx="6"/>
+                <text class="flow-node-main" x="252" y="332" text-anchor="middle">next change /</text>
+                <text class="flow-node-sub" x="252" y="349" text-anchor="middle">handoff</text>
               </g>
             </g>
           </svg>
@@ -262,7 +274,8 @@
       </header>
       <ul class="failure-list" role="list">
         <li><strong>Skips verification and reports success.</strong> <code>qp verify</code> and <code>qp check</code> validate the installation and the declared state; failures return a non-zero exit code.</li>
-        <li><strong>Starts coding with no contract.</strong> <code>qp prompt &lt;family&gt;</code> gives you the contract author prompt; the contract is written before code and checked after your go.</li>
+        <li><strong>Starts coding with no contract.</strong> <code>qp prompt &lt;family&gt;</code> gives you the contract author prompt; the contract is written before code and the gate reads its <code>qp-criteria</code> block at every commit.</li>
+        <li><strong>Declares done without running anything, or edits outside what was agreed.</strong> The <code>qp-criteria</code> block declares <code>criteria</code> and <code>scope</code>; <code>qp prove</code> runs the criteria and records the proof against the current index tree; <code>qp check --staged</code> blocks a missing or stale proof, a red criterion or a path outside scope.</li>
         <li><strong>No local gate at commit time.</strong> A chained pre-commit hook runs <code>qp check --staged</code> and blocks a violating commit.</li>
         <li><strong>Protocol files end up in a commit.</strong> The layer is ignored through <code>&lt;git-common-dir&gt;/info/exclude</code>; the check reports any tracked or staged layer path.</li>
       </ul>
@@ -325,7 +338,7 @@
         <p class="section-lead">Tracked project files live in the repository; the protocol lives beside it in a private local layer.</p>
       </header>
       <figure class="diagram">
-        <img src="assets/img/local-layer-dark.svg?v=0.1.0" width="960" height="430" loading="lazy" decoding="async" alt="Repository working tree with tracked project files and a dashed, ignored local layer of Q-prefixed files; index and commit contain no Q files; info/exclude ignores the layer; hooks run the delegate then qp check --staged before commit; a mirror restores the layer; three family cards QDev, QHPC and QMath.">
+        <img src="assets/img/local-layer-dark.svg?v=0.2.0" width="960" height="430" loading="lazy" decoding="async" alt="Repository working tree with tracked project files and a dashed, ignored local layer of Q-prefixed files; index and commit contain no Q files; info/exclude ignores the layer; hooks run the delegate then qp check --staged before commit; a mirror restores the layer; three family cards QDev, QHPC and QMath.">
       </figure>
       <div class="layer-body">
         <p>Q-prefixed protocol files are ignored through <code>&lt;git-common-dir&gt;/info/exclude</code>, so the index and every commit contain no Q files. Hooks in <code>&lt;git-common-dir&gt;/qprotocol/hooks</code> run the recorded delegate first, then <code>qp check --staged</code> before a commit. A mirror in <code>&lt;gitdir&gt;/qprotocol/layer/</code> is what <code>qp restore</code> uses.</p>
@@ -345,9 +358,9 @@
         <figure class="port gate-figure">
           <div class="port-frame">
             <div class="port-plate">
-              <video id="gateVideo" data-viz muted loop playsinline preload="none" poster="assets/img/gate-poster.jpg?v=0.1.0" width="960" height="480" aria-label="Terminal recording of a git commit blocked by the pre-commit hook running qp check --staged, then passing after the declared state is fixed.">
-                <source src="assets/img/gate.webm?v=0.1.0" type="video/webm">
-                <source src="assets/img/gate.mp4?v=0.1.0" type="video/mp4">
+              <video id="gateVideo" data-viz muted loop playsinline preload="none" poster="assets/img/gate-poster.jpg?v=0.2.0" width="960" height="480" aria-label="Terminal recording of a git commit blocked by the pre-commit hook running qp check --staged, then passing after the declared state is fixed.">
+                <source src="assets/img/gate.webm?v=0.2.0" type="video/webm">
+                <source src="assets/img/gate.mp4?v=0.2.0" type="video/mp4">
               </video>
               <span class="port-glare" aria-hidden="true"></span>
             </div>
@@ -416,7 +429,7 @@
               <span class="manometer-note" id="gaugeNote">gate locked</span>
             </div>
           </div>
-          <p class="gate-note">A chained pre-commit hook runs <code>qp check --staged</code> before the commit. If a check fails, the commit is blocked.</p>
+          <p class="gate-note">A chained pre-commit hook runs <code>qp check --staged</code> before the commit. If a check fails, the commit is blocked. With a <code>qp-criteria</code> block the gate also requires a fresh proof from <code>qp prove</code>; without that block, <code>qp check --staged</code> keeps the v0.1 behavior and prints <code>WARN no criteria declared</code>.</p>
           <aside class="callout" aria-label="The --no-verify option">
             <p class="callout-label">The escape hatch</p>
             <p><code>git commit --no-verify</code> is always on the table. It is a local choice: I put a gun in your hand, you pull the trigger. If you bypass the hook, it's your mess and nobody logs it.</p>
@@ -434,7 +447,7 @@
         <h2 id="doors-title">The doors</h2>
         <p class="section-lead">Three families (more to come), each with its own memory core, contract author and contract file; pick one per repository.</p>
       </header>
-      <p class="section-note">Install <code>qp</code>, run <code>qp init &lt;family&gt;</code> in the clone, then type <code>/qdev</code>, <code>/qhpc</code> or <code>/qmath</code> with 2-3 sentences in your agent, or paste the prompt printed by <code>qp prompt &lt;family&gt;</code>. Each family README is its front door.</p>
+      <p class="section-note">Install <code>qp</code>, run <code>qp init &lt;family&gt;</code> in the clone, then type <code>/qdev</code>, <code>/qhpc</code> or <code>/qmath</code> with 2-3 sentences in your agent, or paste the prompt printed by <code>qp prompt &lt;family&gt;</code>. Each family README is its front door. The contract ends with a <code>qp-criteria</code> block (criteria and scope) that the gate reads at every commit.</p>
       <div class="door-grid">
         <article class="panel door-card">
           <h3>QDev</h3>
@@ -549,13 +562,13 @@
             <pre role="region" tabindex="0" aria-label="Self-test command"><code id="selftest-command">python tests/qp_selftest.py</code></pre>
             <span class="stamp" aria-hidden="true">Copied</span>
           </div>
-          <p class="proof-note">Exit 0 means every check passes; exit 1 means failure. On Windows, give it about 2 minutes.</p>
+          <p class="proof-note">Exit 0 means every check passes; exit 1 means failure. On Windows, give it about 4–5 minutes.</p>
         </div>
         <ul class="proof-list" role="list">
           <li><strong>CI:</strong> the same command runs on Linux, Windows and macOS, plus the declared minimum Python 3.8 on Ubuntu in <a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/.github/workflows/selftest.yml"><code>.github/workflows/selftest.yml</code></a>.</li>
           <li><strong><code>qp check</code> and <code>qp verify</code>:</strong> exit <code>0</code> when consistent, <code>1</code> on a violation, and <code>2</code> on a configuration error or a missing layer.</li>
           <li><strong><code>qp status</code>:</strong> exits <code>0</code> when the layer is present and <code>2</code> when absent.</li>
-          <li><strong>Scope:</strong> the checks validate declarations, ignore/hook integrity and the declared state. They never run your tests or benchmarks.</li>
+          <li><strong>Scope:</strong> the checks validate declarations, ignore/hook integrity and the declared state. They never run your tests or benchmarks; only <code>qp prove</code> runs the commands declared in the <code>qp-criteria</code> block and records the outcome (see <a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/docs/proof.md"><code>docs/proof.md</code></a>).</li>
         </ul>
       </div>
     </div>
@@ -596,17 +609,18 @@ qp prompt qdev          <span class="c"># fallback: paste the printed prompt int
 <span class="c"># with the family commands installed, type in your agent in this project folder:</span>
 <span class="c">#   /qdev &lt;2-3 sentences: the idea, or the state of an existing repository&gt;</span>
 <span class="c"># after your go:</span>
-qp verify</code></pre>
+qp verify
+qp prove                <span class="c"># once the contract declares a qp-criteria block</span></code></pre>
             <span class="stamp" aria-hidden="true">Copied</span>
           </div>
-          <p class="qs-text">The contract author writes the family contract and stops. After your go, the main session runs <code>qp verify</code>, opens <code>QAGENTS.md</code>, and commits are normal project commits made through the pre-commit hook.</p>
+          <p class="qs-text">The contract author writes the family contract and stops. After your go, the main session runs <code>qp verify</code>, opens <code>QAGENTS.md</code>, runs <code>qp prove</code> when the contract declares a <code>qp-criteria</code> block, then commits are normal project commits made through the pre-commit hook.</p>
         </li>
       </ol>
       <ul class="quickstart-notes" role="list">
         <li><strong>Windows:</strong> the launcher is written to <code>~/.local/bin</code> as <code>qp.cmd</code>; add that folder to your <code>PATH</code>.</li>
         <li><strong>Auto-discovery and family commands:</strong> <code>install_qp.py</code> writes the auto-discovery rule and user-scope <code>/qdev</code>, <code>/qhpc</code> and <code>/qmath</code> commands for OpenCode, Claude Code, Cursor, Google Antigravity and Grok Build. <code>--no-agent-rules</code> skips the rule, <code>--no-agent-commands</code> skips the commands, and <code>--rules-only</code> applies only the rule. To remove the rule, delete the marked block or the dedicated rule file; <code>qp prompt &lt;family&gt;</code> remains the fallback.</li>
         <li><strong>Grok Build:</strong> the Agents Window does not read rule files: paste the rule into Customize → Rules, and note that skills load from <code>~/.agents/skills/</code> (see the <a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/docs/commands.md">Commands docs</a>).</li>
-        <li><strong>Other installers:</strong> <code>uv tool install .</code> and <code>pipx install .</code> work from this checkout, but may need network access for the build backend. "No network" applies to <code>install_qp.py</code> and the checks.</li>
+        <li><strong>Other installers:</strong> <code>uv tool install .</code> and <code>pipx install .</code> are expected to work from this checkout but were not tested; they may need network access for the build backend. "No network" applies to <code>install_qp.py</code> and the checks.</li>
       </ul>
     </div>
   </section>
@@ -665,12 +679,12 @@ qp verify</code></pre>
         <li><a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/README.md">README</a></li>
         <li><a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/docs/commands.md">Commands docs</a></li>
         <li><a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/docs/local-layer.md">Local layer docs</a></li>
-        <li><a href="https://github.com/MardokHPC/Q-PROTOKOL/releases/tag/v0.1.0">Release v0.1.0</a></li>
+        <li><a href="https://github.com/MardokHPC/Q-PROTOKOL/releases/tag/v0.2.0">Release v0.2.0</a></li>
         <li><a href="https://github.com/MardokHPC">MardokHPC</a></li>
         <li><a href="/ulpgrad/">/ulpgrad/</a></li>
       </ul>
     </nav>
-    <p class="footer-legal"><a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/LICENSE">MIT License</a>. Version 0.1.0. Q-PROTOKOL by MardokHPC.</p>
+    <p class="footer-legal"><a href="https://github.com/MardokHPC/Q-PROTOKOL/blob/main/LICENSE">MIT License</a>. Version 0.2.0. Q-PROTOKOL by MardokHPC.</p>
   </div>
 </footer>
 
